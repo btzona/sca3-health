@@ -2,7 +2,7 @@
 
 SCA3.org is a public ledger of research and news on spinocerebellar ataxia type 3 (SCA3), also called Machado-Joseph disease. It is for families living with the disease and for people following the science. Cards carry a title, a source, a date, a short excerpt, and a link to the original paper, trial, or story.
 
-**Live site:** [https://btzona.github.io/sca3-health/](https://btzona.github.io/sca3-health/)
+**Live site:** [https://sca3.org/](https://sca3.org/)
 
 Headlines stay with their publishers. Each card links out. A parent-language summary appears when one has been cached from that paper’s abstract.
 
@@ -40,13 +40,13 @@ GitHub Models (`models.github.ai`) was retired on 30 July 2026. That host still 
 - on every push to `main`
 - when someone starts it by hand (`workflow_dispatch` on the Actions tab)
 
-The job runs `python3 fetch.py`, copies the HTML pages, `css/`, `js/`, `img/`, and `data/` into a static bundle, then publishes that bundle with the official GitHub Pages actions (`configure-pages`, `upload-pages-artifact`, `deploy-pages`).
+The job runs `python3 fetch.py`, copies the HTML pages, `sitemap.xml`, `robots.txt`, `css/`, `js/`, `img/`, and `data/` into a static bundle, then publishes that bundle with the official GitHub Pages actions (`configure-pages`, `upload-pages-artifact`, `deploy-pages`). A `CNAME` file is not part of that bundle. This site is published from a GitHub Actions workflow, and GitHub ignores a `CNAME` file in that case. The custom domain is the value saved under **Settings → Pages**.
 
 A source that fails is logged and skipped. The National Ataxia Foundation site often answers GitHub-hosted runners with a block page; the job then reads archived copies of the foundation’s own RSS feed and still links to `ataxia.org`. PubMed is not used, because it often blocks CI hosts. If a run collects no articles at all, `fetch.py` leaves the existing `data/articles.json` in place and exits successfully.
 
 When a run does collect articles, it merges them into the ledger instead of replacing it. Duplicates collapse on DOI, trial id, or title. The file is capped at 240 articles, and that cap reserves space for items from the first half of 2026 so the shelf still reaches January 2026. The page groups cards by month and offers “Show earlier entries.”
 
-`configure-pages` is called with `enablement: true`. The workflow’s `GITHUB_TOKEN` cannot create a Pages site (that needs a personal access token, or a GitHub App with `administration:write` and `pages:write`). If this repository has never had Pages turned on, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions** once. After that, this workflow can deploy on its own. The site is served from the `/sca3-health/` project path; asset and data URLs in the pages are relative (`css/style.css`, `js/app.js`, `data/articles.json`), so they resolve under that path.
+`configure-pages` is called with `enablement: true`. The workflow’s `GITHUB_TOKEN` cannot create a Pages site (that needs a personal access token, or a GitHub App with `administration:write` and `pages:write`). If this repository has never had Pages turned on, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions** once. After that, this workflow can deploy on its own. The live site is [https://sca3.org/](https://sca3.org/). Asset and data URLs in the pages are relative (`css/style.css`, `js/app.js`, `data/articles.json`), so they resolve from the domain root. Serving this repository’s root locally matches that layout.
 
 ## Refresh locally
 
@@ -60,16 +60,6 @@ python3 -m http.server 8765
 Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/).
 
 The same commands are `npm run fetch` and `npm run serve`.
-
-To check the GitHub Pages subpath on your machine, serve a parent directory:
-
-```bash
-mkdir -p /tmp/pages-sim
-ln -sfn "$PWD" /tmp/pages-sim/sca3-health
-python3 -m http.server 8765 --directory /tmp/pages-sim
-```
-
-Then open [http://127.0.0.1:8765/sca3-health/](http://127.0.0.1:8765/sca3-health/).
 
 Set `SCA3_PREPRINT_FROM=2026-01-01` to ask the bioRxiv and medRxiv APIs for the whole year instead of the recent window. Europe PMC already searches preprints back to January 2026 on every run.
 
@@ -94,7 +84,8 @@ Set `SCA3_PREPRINT_FROM=2026-01-01` to ask the bioRxiv and medRxiv APIs for the 
 | `js/app.js` | Loads the research list, evidence labels, family lines, filters, month groups |
 | `js/home.js` | Latest plain-language items on the home page |
 | `js/board.js` | Where-things-stand board on the research page |
-| `sitemap.xml` | Public page list for the live site |
+| `sitemap.xml` | Public page list for https://sca3.org/ |
+| `robots.txt` | Points crawlers at that sitemap |
 | `js/registry.js` | “Checked against” marks from `data/registry.json` |
 | `js/trials.js` | Renders `data/trials.json` |
 | `fetch.py` | Source fetch, evidence labels, abstract summaries, registry checks, open trials, and stock closes. Not deployed. |
