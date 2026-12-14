@@ -1,6 +1,6 @@
-# Ataxin-3
+# SCA3.org
 
-Ataxin-3 is a public ledger of research and news on spinocerebellar ataxia type 3 (SCA3), also called Machado-Joseph disease. It is for families living with the disease and for people following the science. Cards carry a title, a source, a date, a short excerpt, and a link to the original paper, trial, or story.
+SCA3.org is a public ledger of research and news on spinocerebellar ataxia type 3 (SCA3), also called Machado-Joseph disease. It is for families living with the disease and for people following the science. Cards carry a title, a source, a date, a short excerpt, and a link to the original paper, trial, or story.
 
 **Live site:** [https://btzona.github.io/sca3-health/](https://btzona.github.io/sca3-health/)
 

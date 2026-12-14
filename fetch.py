@@ -34,6 +34,7 @@ USER_AGENT = (
     "AtaxinLedger/1.0 (+https://github.com/btzona/sca3-health; "
     "mailto:btzona@users.noreply.github.com)"
 )
+SITE_NAME = "SCA3.org"
 BROWSER_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
@@ -3254,7 +3255,7 @@ def main() -> int:
             return 0
         write_ledger(
             {
-                "site": "Ataxin-3",
+                "site": SITE_NAME,
                 "subtitle": "A public ledger of SCA3 and Machado-Joseph research",
                 "updated": datetime.now(timezone.utc).isoformat(),
                 "article_count": 0,
@@ -3269,7 +3270,7 @@ def main() -> int:
     annotate_access(selected)
     dated = [article["date"] for article in selected if article.get("date")]
     payload = {
-        "site": "Ataxin-3",
+        "site": SITE_NAME,
         "subtitle": "A public ledger of SCA3 and Machado-Joseph research",
         "updated": datetime.now(timezone.utc).isoformat(),
         "article_count": len(selected),
