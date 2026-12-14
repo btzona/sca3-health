@@ -150,7 +150,7 @@
       : "";
     const share =
       article.link && window.AtaxinShare
-        ? AtaxinShare.html(article.link, article.title || "Ataxin-3", {
+        ? AtaxinShare.html(article.link, article.title || "SCA3.org", {
             groupLabel: "Share this article",
           })
         : "";

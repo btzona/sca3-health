@@ -1,4 +1,4 @@
-/* Ataxin-3 — navy, teal, and a paper page. Manrope and Fraunces are SIL OFL. */
+/* SCA3.org — navy, teal, and a paper page. Manrope and Fraunces are SIL OFL. */
 @font-face {
   font-family: Manrope;
   src: url("../fonts/manrope-400.woff2") format("woff2");
@@ -187,15 +187,53 @@ summary:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
+  min-width: 0;
   color: var(--navy);
   text-decoration: none;
   font-weight: 700;
   letter-spacing: -0.03em;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
 }
 
 .brand:hover {
   color: var(--teal);
+}
+
+.brand-lockup {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.08rem;
+  min-width: 0;
+  line-height: 1.05;
+}
+
+.brand-name {
+  line-height: 1.05;
+}
+
+.brand-tag {
+  font-weight: 500;
+  font-size: 0.68rem;
+  letter-spacing: 0;
+  line-height: 1.25;
+  color: var(--muted);
+}
+
+.brand:hover .brand-tag {
+  color: var(--teal);
+}
+
+@media (max-width: 520px) {
+  .brand {
+    gap: 0.5rem;
+    font-size: 1.05rem;
+  }
+
+  .brand-tag {
+    font-size: 0.62rem;
+    max-width: 11.2rem;
+  }
 }
 
 .mark {

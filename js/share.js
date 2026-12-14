@@ -44,7 +44,7 @@
     const opts = options || {};
     const label = opts.label || "Share";
     const groupLabel = opts.groupLabel || label;
-    const safeTitle = title || "Ataxin-3";
+    const safeTitle = title || "SCA3.org";
     const links = hrefs(url, safeTitle);
     return `<div class="share" role="group" aria-label="${escapeAttr(groupLabel)}">
       <span class="share-label">${escapeAttr(label)}</span>
