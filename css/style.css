@@ -184,7 +184,8 @@ a:hover {
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
-input:focus-visible {
+input:focus-visible,
+textarea:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -3021,7 +3022,8 @@ body[data-voice="research"] .hero a {
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
-input:focus-visible {
+input:focus-visible,
+textarea:focus-visible {
   outline: 3px solid #1c1917;
   outline-offset: 3px;
 }
@@ -3175,4 +3177,104 @@ body[data-voice="research"] .page-hero a,
 .site-footer a:hover,
 .footer-links a:hover {
   color: var(--amber-bright);
+}
+
+.page-hero h1.with-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.page-hero h1.with-bar::before {
+  content: "";
+  flex: none;
+  width: 3px;
+  height: 0.72em;
+  background: var(--amber-bar);
+}
+
+.contact-main {
+  padding-top: 1.6rem;
+  padding-bottom: 3rem;
+}
+
+.contact-form {
+  max-width: 36rem;
+}
+
+.contact-form .field {
+  margin: 1.15rem 0 0;
+}
+
+.contact-form label {
+  display: block;
+  color: var(--heading);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.65rem 0.7rem;
+  border: 1px solid var(--slate);
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  box-shadow: none;
+}
+
+.contact-form textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.contact-form button {
+  margin-top: 1.15rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.15rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--deep);
+  color: #fff;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.contact-form button:hover {
+  background: var(--mid);
+  color: #fff;
+}
+
+.contact-form button:disabled {
+  background: var(--mid);
+  color: #fff;
+  cursor: wait;
+}
+
+.contact-status {
+  min-height: 1.5em;
+  margin: 0.85rem 0 0;
+  color: var(--heading);
+  font-weight: 750;
+}
+
+.contact-note {
+  max-width: 36rem;
+  margin: 1.35rem 0 0;
+  color: var(--slate);
+  font-size: 0.85rem;
+  line-height: 1.45;
 }
