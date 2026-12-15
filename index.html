@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b1f33" />
+    <meta name="theme-color" content="#f4f0e6" />
     <meta
       name="description"
       content="SCA3: the disease, the open trials, and the research."
@@ -41,19 +41,20 @@
     <link rel="icon" href="img/mark.svg" type="image/svg+xml" />
   </head>
   <body data-glossary>
-    <a class="skip-link" href="#main">Skip to the welcome</a>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <div class="wrap bar">
-        <a class="brand" href="./">
-          <img class="mark" src="img/mark.svg" width="64" height="64" alt="" />
-          <span class="brand-lockup">
-            <span class="brand-name">SCA3.org</span>
-            <span class="brand-tag">Ataxin-3 research and trial tracker</span>
-          </span>
-        </a>
+      <div class="mast-meta">
+        <div class="wrap mast-meta-row">
+          <p class="mast-date"><time id="mast-date">Today</time></p>
+          <p class="mast-check">Updated daily · Trial status checked against ClinicalTrials.gov</p>
+        </div>
+      </div>
+      <div class="wrap mast-brand">
+        <a class="brand" href="./">SCA3.org</a>
+        <p class="brand-tag">Ataxin-3 research and trial tracker</p>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <span class="nav-toggle-bars" aria-hidden="true"></span>
-          Menu
+          <span class="nav-toggle-label">Menu</span>
         </button>
       </div>
       <nav id="site-nav" class="nav" aria-label="Site">
@@ -73,39 +74,63 @@
     </header>
 
     <main id="main">
-      <section class="welcome" aria-labelledby="welcome-title">
-        <div class="wrap">
-          <h1 id="welcome-title">If SCA3 is in your family, start here.</h1>
-          <div
-            class="share-mount"
-            data-share-url="https://sca3.org/"
-            data-share-title="SCA3.org — Ataxin-3 research and trial tracker"
-            data-share-label="Share this page"
-          ></div>
+      <section class="lead" aria-labelledby="welcome-title">
+        <div class="wrap lead-grid">
+          <div class="lead-copy">
+            <p class="kicker">Where the research stands</p>
+            <!-- Homepage heading. Edit the h1 and the deck in this block. -->
+            <h1 id="welcome-title">Where SCA3 research stands today</h1>
+            <p class="deck">Clinical trials checked against the official registries, and new papers in plain English. Updated daily. SCA3 is also called Machado-Joseph disease.</p>
+            <section class="treatment" id="hope-banner" aria-labelledby="hope-title">
+              <h2 id="hope-title">There is no approved treatment yet that stops or slows SCA3.</h2>
+              <p>
+                As of <time id="hope-date">the latest refresh</time>, no medicine has been approved anywhere to change the course of the disease. Doctors can treat many of the symptoms, and physical therapy can help people stay active longer.
+              </p>
+              <p class="hope-link"><a href="pipeline.html">What's being tested now</a></p>
+            </section>
+            <div
+              class="share-mount"
+              data-share-url="https://sca3.org/"
+              data-share-title="SCA3.org — Ataxin-3 research and trial tracker"
+              data-share-label="Share this page"
+            ></div>
+          </div>
+          <figure class="lead-figure">
+            <img
+              src="img/cajal-purkinje.webp"
+              alt="Ink drawing of a Purkinje neuron from the human cerebellum, by Santiago Ramón y Cajal."
+            />
+            <figcaption>
+              Santiago Ramón y Cajal, a Purkinje neuron from the human cerebellum, circa 1900.
+              Public domain, via
+              <a href="https://commons.wikimedia.org/wiki/File:Cajal_-_a_purkinje_neuron_from_the_human_cerebellum.jpg" rel="noopener noreferrer">Wikimedia Commons</a>.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      <section class="welcome-note" aria-labelledby="why-title">
-        <div class="wrap">
-          <aside class="note-card">
-            <p class="note-kicker" id="why-title">Why this site exists</p>
+      <section class="front">
+        <div class="wrap front-grid">
+          <section aria-labelledby="why-title">
+            <h2 class="section-label" id="why-title">Why this site exists</h2>
             <p>
               I have two daughters. Their mother died of SCA3 at 42, and each of them has a 50/50 chance of inheriting it. I built this site for them first, so they'll always have a clear, honest picture of where the research stands. It's also for every family living with SCA3 and everyone working to end it.
             </p>
             <p class="sign">— A father</p>
-          </aside>
+          </section>
+          <section class="whats-new" aria-labelledby="new-title">
+            <h2 class="section-label" id="new-title">What's new</h2>
+            <div id="new-root"><p>Loading the latest items…</p></div>
+            <p class="see-all"><a href="research.html">See all research</a></p>
+          </section>
+          <section aria-labelledby="trials-title">
+            <h2 class="section-label" id="trials-title">Open trials</h2>
+            <div id="home-trials"><p>Loading trials…</p></div>
+            <p class="see-all"><a href="trials.html">Trials you could ask about</a></p>
+          </section>
         </div>
       </section>
 
-      <section class="hope-banner" id="hope-banner" aria-labelledby="hope-title">
-        <div class="wrap">
-          <h2 id="hope-title">There is no approved treatment yet that stops or slows SCA3.</h2>
-          <p>
-            As of <time id="hope-date">the latest refresh</time>, no medicine has been approved anywhere to change the course of the disease. Doctors can treat many of the symptoms, and physical therapy can help people stay active longer.
-          </p>
-          <p class="hope-link"><a href="pipeline.html">What's being tested now</a></p>
-        </div>
-      </section>
       <p class="working-line wrap">
         Many research teams and companies are working on it. <a href="working.html">The list is here</a>.
       </p>
@@ -115,14 +140,6 @@
           <h2 id="start-title">Start here</h2>
           <div class="doors">
             <article class="door">
-              <p class="door-icon" aria-hidden="true">
-                <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
-                  <circle cx="17" cy="16" r="5" stroke="currentColor" stroke-width="2"/>
-                  <circle cx="31" cy="17" r="4" stroke="currentColor" stroke-width="2"/>
-                  <path d="M7 36c1.2-6 5-9 10-9s8.8 3 10 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  <path d="M27 36c.6-4 3-6.5 6.5-6.5 3.2 0 5.4 2.2 6.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-              </p>
               <h3>My family is facing SCA3</h3>
               <p>The disease, and what it can mean for a family.</p>
               <ul class="door-links">
@@ -133,13 +150,6 @@
               </ul>
             </article>
             <article class="door">
-              <p class="door-icon" aria-hidden="true">
-                <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
-                  <path d="M10 34c6-2 8-10 14-10s8 8 14 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="24" cy="16" r="4" stroke="currentColor" stroke-width="2"/>
-                  <path d="M24 20v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-              </p>
               <h3>I want to know what's being tested</h3>
               <p>Treatments under study, and the teams doing the work.</p>
               <ul class="door-links">
@@ -149,12 +159,6 @@
               </ul>
             </article>
             <article class="door">
-              <p class="door-icon" aria-hidden="true">
-                <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
-                  <path d="M12 10h16a6 6 0 0 1 6 6v22H18a6 6 0 0 0-6 6V10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                  <path d="M18 16h10M18 22h10M18 28h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-              </p>
               <h3>I'm a clinician or researcher</h3>
               <p>Papers, checked trial records, and definitions.</p>
               <ul class="door-links">
@@ -164,14 +168,6 @@
               </ul>
             </article>
           </div>
-        </div>
-      </section>
-
-      <section class="whats-new" aria-labelledby="new-title">
-        <div class="wrap">
-          <h2 id="new-title">What's new</h2>
-          <div id="new-root"><p>Loading the latest items…</p></div>
-          <p class="see-all"><a href="research.html">See all research</a></p>
         </div>
       </section>
     </main>

@@ -40,7 +40,7 @@
       primary.url && window.AtaxinShare
         ? AtaxinShare.html(primary.url, trial.title || "Trial", { groupLabel: "Share this trial" })
         : "";
-    const countries = (trial.countries || []).map((name) => `<span class="pill">${escapeHtml(name)}</span>`).join("");
+    const countries = (trial.countries || []).filter(Boolean).join(", ");
     const sites = (trial.sites || [])
       .map((site) => {
         const place = [site.facility, site.city, site.country].filter(Boolean).join(", ");
@@ -70,7 +70,7 @@
         <div><dt>Who is running it</dt><dd>${escapeHtml(trial.sponsor || "See the study page")}</dd></div>
         <div><dt>Study number</dt><dd>${escapeHtml(trial.nct_id || trial.eu_ct || trial.id || "")}</dd></div>
       </dl>
-      <p class="meta-line">${countries || '<span class="pill">Sites not listed</span>'} <span class="pill population">${escapeHtml(trial.study_type || "Interventional")}</span></p>
+      <p class="meta-line">${escapeHtml(countries || "Sites not listed")} · ${escapeHtml(trial.study_type || "Interventional")}</p>
       ${sites ? `<ul class="sites">${sites}</ul>` : ""}
       ${eligibility}
       <div class="trial-links">${linkHtml}</div>
