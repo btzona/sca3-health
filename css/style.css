@@ -1775,6 +1775,18 @@ main > section > h2 {
   padding: 1.25rem 0 3rem;
 }
 
+/* .prose zeroes the side margin. On the column itself, keep the same inset as the header. */
+.wrap.prose {
+  width: min(100% - 2rem, var(--max));
+  margin-inline: auto;
+}
+
+@media (min-width: 720px) {
+  .wrap.prose {
+    width: min(100% - 3rem, var(--max));
+  }
+}
+
 .page-hero + .wrap.prose,
 main.prose {
   padding-top: 1.25rem;
@@ -1844,9 +1856,9 @@ main.stack > p {
 }
 
 .table-wrap {
-  overflow-x: auto;
+  overflow-x: visible;
   margin: 0.8rem 0 1rem;
-  max-width: none;
+  max-width: 100%;
   border: 0;
   border-top: 1px solid var(--rule-strong);
   border-radius: 0;
@@ -1857,8 +1869,7 @@ main.stack > p {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.95rem;
-  min-width: 36rem;
-  max-width: none;
+  max-width: 100%;
 }
 
 .prose th,
@@ -1868,6 +1879,7 @@ main.stack > p {
   padding: 0.6rem 0.75rem 0.6rem 0;
   border-bottom: 1px solid var(--rule);
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .prose th {
@@ -1879,7 +1891,10 @@ main.stack > p {
 }
 
 .prose a,
-.sources a { overflow-wrap: anywhere; }
+.sources a,
+main a {
+  overflow-wrap: anywhere;
+}
 
 .sources { font-size: 0.95rem; }
 .sources li { margin-top: 0.45rem; }
