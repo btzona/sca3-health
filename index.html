@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-palette="sage">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f4f0e6" />
+    <meta name="theme-color" content="#fffcfa" />
     <meta
       name="description"
       content="SCA3: the disease, the open trials, and the research."
@@ -40,7 +40,7 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="icon" href="img/mark.svg" type="image/svg+xml" />
   </head>
-  <body data-glossary>
+  <body data-glossary data-voice="family">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="mast-meta">
@@ -61,22 +61,33 @@
         <div class="wrap nav-inner">
           <a href="./" aria-current="page">Home</a>
           <a href="research.html">Research</a>
-          <a href="about.html">About SCA3</a>
+          <a class="nav-highlight" href="about.html">About SCA3</a>
           <a href="trials.html">Open trials</a>
           <a href="pipeline.html">Pipeline</a>
           <a href="working.html">Who's working</a>
           <a href="stand.html">Where things stand</a>
-          <a href="families.html">For families</a>
+          <a class="nav-highlight" href="families.html">For families</a>
           <a href="glossary.html">Glossary</a>
-          <a href="resources.html">Resources</a>
+          <a class="nav-highlight" href="resources.html">Resources</a>
         </div>
       </nav>
     </header>
 
     <main id="main">
-      <section class="lead" aria-labelledby="welcome-title">
-        <div class="wrap lead-grid">
-          <div class="lead-copy">
+      <section class="feature-wrap" aria-labelledby="welcome-title">
+        <div class="wrap feature-layout">
+          <div class="featured">
+            <figure class="lead-figure">
+              <img
+                src="img/cajal-purkinje.webp"
+                alt="Ink drawing of a Purkinje neuron from the human cerebellum, by Santiago Ramón y Cajal."
+              />
+              <figcaption>
+                Santiago Ramón y Cajal, a Purkinje neuron from the human cerebellum, circa 1900.
+                Public domain, via
+                <a href="https://commons.wikimedia.org/wiki/File:Cajal_-_a_purkinje_neuron_from_the_human_cerebellum.jpg" rel="noopener noreferrer">Wikimedia Commons</a>.
+              </figcaption>
+            </figure>
             <p class="kicker">Where the research stands</p>
             <!-- Homepage heading. Edit the h1 and the deck in this block. -->
             <h1 id="welcome-title">Where SCA3 research stands today</h1>
@@ -88,6 +99,13 @@
               </p>
               <p class="hope-link"><a href="pipeline.html">What's being tested now</a></p>
             </section>
+            <section class="why" aria-labelledby="why-title">
+              <h2 class="section-label" id="why-title">Why this site exists</h2>
+              <p>
+                I have two daughters. Their mother died of SCA3 at 42, and each of them has a 50/50 chance of inheriting it. I built this site for them first, so they'll always have a clear, honest picture of where the research stands. It's also for every family living with SCA3 and everyone working to end it.
+              </p>
+              <p class="sign">— A father</p>
+            </section>
             <div
               class="share-mount"
               data-share-url="https://sca3.org/"
@@ -95,45 +113,13 @@
               data-share-label="Share this page"
             ></div>
           </div>
-          <figure class="lead-figure">
-            <img
-              src="img/cajal-purkinje.webp"
-              alt="Ink drawing of a Purkinje neuron from the human cerebellum, by Santiago Ramón y Cajal."
-            />
-            <figcaption>
-              Santiago Ramón y Cajal, a Purkinje neuron from the human cerebellum, circa 1900.
-              Public domain, via
-              <a href="https://commons.wikimedia.org/wiki/File:Cajal_-_a_purkinje_neuron_from_the_human_cerebellum.jpg" rel="noopener noreferrer">Wikimedia Commons</a>.
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="front">
-        <div class="wrap front-grid">
-          <section aria-labelledby="why-title">
-            <h2 class="section-label" id="why-title">Why this site exists</h2>
-            <p>
-              I have two daughters. Their mother died of SCA3 at 42, and each of them has a 50/50 chance of inheriting it. I built this site for them first, so they'll always have a clear, honest picture of where the research stands. It's also for every family living with SCA3 and everyone working to end it.
-            </p>
-            <p class="sign">— A father</p>
-          </section>
-          <section class="whats-new" aria-labelledby="new-title">
+          <aside class="latest" aria-labelledby="new-title">
             <h2 class="section-label" id="new-title">What's new</h2>
             <div id="new-root"><p>Loading the latest items…</p></div>
             <p class="see-all"><a href="research.html">See all research</a></p>
-          </section>
-          <section aria-labelledby="trials-title">
-            <h2 class="section-label" id="trials-title">Open trials</h2>
-            <div id="home-trials"><p>Loading trials…</p></div>
-            <p class="see-all"><a href="trials.html">Trials you could ask about</a></p>
-          </section>
+          </aside>
         </div>
       </section>
-
-      <p class="working-line wrap">
-        Many research teams and companies are working on it. <a href="working.html">The list is here</a>.
-      </p>
 
       <section class="start" aria-labelledby="start-title">
         <div class="wrap">
@@ -170,6 +156,18 @@
           </div>
         </div>
       </section>
+
+      <section class="home-trials" aria-labelledby="trials-title">
+        <div class="wrap">
+          <h2 class="section-label" id="trials-title">Open trials</h2>
+          <div id="home-trials"><p>Loading trials…</p></div>
+          <p class="see-all"><a href="trials.html">Trials you could ask about</a></p>
+        </div>
+      </section>
+
+      <p class="working-line wrap">
+        Many research teams and companies are working on it. <a href="working.html">The list is here</a>.
+      </p>
     </main>
 
     <footer class="site-footer home-footer">

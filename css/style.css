@@ -1,6 +1,11 @@
-/* SCA3.org — a research journal on warm paper.
+/* SCA3.org — airy pages for families, with a quieter research accent.
    Newsreader for headlines, Libre Franklin for text. Both are SIL OFL.
-   Rules and type carry the hierarchy. No gradients, glows, or shadows. */
+   No gradients, glows, shadows, or pills.
+
+   Palette is one setting on <html data-palette>:
+   sage (default), blue, or plum.
+   Family pages use the warmer accent. Research pages set
+   data-voice="research" on <body> and use the cooler accent. */
 
 @font-face {
   font-family: Newsreader;
@@ -31,20 +36,49 @@
   font-display: swap;
 }
 
-:root {
-  --navy: #102033;
-  --ink: #1b1916;
-  --muted: #3d4754;
-  --faint: #4c5662;
-  --paper: #f4f0e6;
-  --rule: #d5cec2;
-  --rule-strong: #1b1916;
-  --teal: #0b5e5b;
-  --notyet: #8c3018;
+:root,
+[data-palette="sage"] {
+  /* Warm family accent is terracotta. Cooler research accent is sage. */
+  --accent-family: #8c4030;
+  --accent-research: #1e5c45;
+  --paper: #fffcfa;
+  --ink: #2a2724;
+  --muted: #5c564e;
+  --faint: #5e584f;
+  --rule: #e6e1d8;
+  --rule-strong: #d5cfc6;
+  --notyet: #5c564e;
   --paused: #7a4a0c;
-  --max: 86rem;
+}
+
+[data-palette="blue"] {
+  /* Warm family accent is coral. Cooler research accent is blue. */
+  --accent-family: #a33b32;
+  --accent-research: #1d5784;
+}
+
+[data-palette="plum"] {
+  /* Warm family accent is honey. Cooler research accent is plum. */
+  --accent-family: #7a5010;
+  --accent-research: #6b2456;
+}
+
+:root {
+  --accent: var(--accent-family);
+  --navy: var(--ink);
+  --max: 82rem;
   --sans: "Libre Franklin", "Segoe UI", system-ui, sans-serif;
   --display: Newsreader, Georgia, "Times New Roman", serif;
+}
+
+body {
+  --accent: var(--accent-family);
+  --teal: var(--accent);
+}
+
+body[data-voice="research"] {
+  --accent: var(--accent-research);
+  --teal: var(--accent);
 }
 
 *,
@@ -84,19 +118,19 @@ img {
 }
 
 a {
-  color: var(--teal);
+  color: var(--accent);
   text-underline-offset: 0.16em;
 }
 
 a:hover {
-  color: var(--navy);
+  color: var(--ink);
 }
 
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
 input:focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -1918,4 +1952,349 @@ main.stack > p {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+
+/* Lighter, airier layer. These follow the earlier rules and soften them. */
+
+.mast-meta {
+  border-bottom: 0;
+}
+
+.mast-meta-row {
+  padding: 0.95rem 0 0.15rem;
+}
+
+.mast-date,
+.mast-check {
+  font-size: 0.66rem;
+  font-weight: 550;
+  letter-spacing: 0.14em;
+  color: var(--faint);
+}
+
+.mast-brand {
+  align-items: end;
+  padding: 0.85rem 0 0.7rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.brand {
+  font-weight: 500;
+  font-size: clamp(2rem, 3.2vw, 2.65rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.brand-tag {
+  margin: 0 0 0.2rem;
+  font-weight: 450;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.nav {
+  border-bottom: 1px solid var(--rule);
+}
+
+.nav a {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-top: 0.85rem;
+  padding-bottom: 0.7rem;
+}
+
+.nav a.nav-highlight {
+  color: var(--accent-family);
+}
+
+.nav a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+  font-weight: 650;
+}
+
+.nav a.nav-highlight[aria-current="page"] {
+  color: var(--accent-family);
+  border-bottom-color: var(--accent-family);
+}
+
+.nav a:hover {
+  color: var(--accent);
+}
+
+.feature-layout {
+  display: grid;
+  gap: 2.75rem 4.5rem;
+  align-items: start;
+  padding: 2rem 0 1rem;
+}
+
+@media (min-width: 980px) {
+  .feature-layout {
+    grid-template-columns: minmax(0, 1.45fr) minmax(17rem, 0.72fr);
+  }
+}
+
+.lead-figure {
+  margin: 0 0 1.6rem;
+}
+
+.lead-figure img {
+  width: auto;
+  max-width: min(100%, 26rem);
+  max-height: 22rem;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.lead-figure figcaption {
+  max-width: 26rem;
+  margin-top: 0.65rem;
+}
+
+.kicker,
+.section-label,
+.eyebrow,
+.month-label {
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.section-label {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.35rem;
+}
+
+.featured h1 {
+  margin: 0.35rem 0 0;
+  max-width: 16em;
+  font-family: var(--display);
+  font-weight: 450;
+  font-optical-sizing: auto;
+  font-size: clamp(2.35rem, 4vw, 3.3rem);
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+  color: var(--ink);
+}
+
+.deck {
+  margin-top: 1.05rem;
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.treatment {
+  margin-top: 1.7rem;
+  padding: 0.15rem 0 0.15rem 1.05rem;
+  border-left: 2px solid var(--accent);
+  max-width: 38rem;
+}
+
+.treatment h2,
+.hope-banner h2 {
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.why {
+  margin-top: 2rem;
+  max-width: 38rem;
+}
+
+.why p {
+  margin: 0.85rem 0 0;
+  font-size: 1.06rem;
+  line-height: 1.65;
+}
+
+.sign {
+  font-weight: 480;
+  font-size: 1.12rem;
+}
+
+.latest {
+  padding-top: 0.15rem;
+}
+
+.latest .ruled li,
+.home-trials .ruled li {
+  padding: 1.15rem 0;
+}
+
+.latest .ruled h3,
+.home-trials .ruled h3,
+.ruled h3 {
+  font-weight: 480;
+  font-size: 1.28rem;
+  line-height: 1.32;
+}
+
+.whats-new .ruled li:first-child h3,
+.latest .ruled li:first-child h3 {
+  font-size: 1.42rem;
+}
+
+.item-deck {
+  margin-top: 0.45rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.home-trials {
+  padding: 1.5rem 0 0.5rem;
+}
+
+.home-trials .section-label {
+  max-width: 46rem;
+}
+
+.working-line {
+  margin-top: 0.5rem;
+  padding: 1.6rem 0 2.2rem;
+  border-top: 0;
+  font-weight: 450;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+.home-trials .ruled,
+.home-trials .see-all {
+  max-width: 48rem;
+}
+
+.nav a.nav-highlight:hover {
+  color: var(--accent-family);
+}
+
+.start {
+  padding: 2.2rem 0 1rem;
+}
+
+.start h2,
+.page-hero h1,
+.hero h1 {
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+  color: var(--ink);
+}
+
+.page-hero,
+.hero {
+  padding: 2.3rem 0 1.7rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.page-hero h1,
+.hero h1 {
+  font-size: clamp(2.3rem, 4.2vw, 3.25rem);
+}
+
+.doors {
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.door {
+  padding: 1.5rem 1.75rem 0.8rem 0;
+}
+
+.door h3 {
+  font-weight: 480;
+  font-size: 1.55rem;
+  line-height: 1.25;
+}
+
+.door > p {
+  margin-top: 0.35rem;
+  line-height: 1.55;
+}
+
+.card,
+.trial-card {
+  padding: 1.7rem 0 1.55rem;
+  gap: 0.7rem;
+}
+
+.card h3,
+.trial-card h3,
+.pipe-card h3,
+.org-card h3,
+.glossary-list h2,
+.resource-card h2,
+.board-panel h3,
+.board-program h3,
+.stand-board h2,
+.prose h2,
+.board-lead {
+  font-weight: 480;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.card h3,
+.trial-card h3 {
+  font-size: 1.5rem;
+}
+
+.ledger .month:first-child .card:first-child h3 {
+  font-size: clamp(1.9rem, 2.8vw, 2.4rem);
+  font-weight: 450;
+  line-height: 1.18;
+}
+
+#trials .trial-card:first-child h3 {
+  font-size: clamp(1.85rem, 2.6vw, 2.3rem);
+  font-weight: 450;
+  line-height: 1.2;
+}
+
+.excerpt {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.month-label {
+  margin-top: 2.2rem;
+}
+
+.board-panel {
+  padding-top: 1.25rem;
+  padding-bottom: 0.8rem;
+}
+
+.board-program {
+  padding: 0.95rem 0;
+}
+
+.share {
+  margin-top: 1.35rem;
+}
+
+.share-label,
+.share-btn {
+  color: var(--muted);
+  font-weight: 550;
+}
+
+.share-btn:hover {
+  color: var(--accent);
+}
+
+.status-mark.not_yet,
+.pill.not_yet {
+  color: var(--notyet);
+}
+
+.footer-links a:hover {
+  color: var(--accent);
 }
