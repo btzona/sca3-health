@@ -78,7 +78,7 @@ Set `SCA3_PREPRINT_FROM=2026-01-01` to ask the bioRxiv and medRxiv APIs for the 
 | `glossary.html` | Term definitions |
 | `resources.html` | Organizations, clinics, registries |
 | `css/style.css` | Layout, including small screens |
-| `fonts/` | Self-hosted Manrope and Fraunces (SIL Open Font License) |
+| `fonts/` | Self-hosted Newsreader and Libre Franklin (SIL Open Font License) |
 | `img/mark.svg` | Header and favicon. A small CAG-helix mark drawn for this site |
 | `img/cajal-purkinje.webp` | Drawing used on the social card |
 | `js/app.js` | Loads the research list, evidence labels, family lines, filters, month groups |
@@ -104,4 +104,4 @@ Europe PMC and Crossref supply the journal record. bioRxiv and medRxiv are queri
 
 ## Design
 
-Deep navy, a teal accent, and a cool paper background. Manrope for text, Fraunces for the large titles. The header mark is an original CAG-helix drawing. The home page uses the Cajal drawing faintly behind the welcome line. The research list is a single editorial list: an evidence label colors the left rule, a cached summary sits under the title when one exists, and the source and badges sit in small type. The Cajal drawing remains the social-card image. Share links are plain intent URLs and inline icons, with Open Graph and Twitter card tags.
+Sans-serif only. The font pairing is one setting, `data-font` on the `<html>` tag: `bricolage` (default, Bricolage Grotesque with Hanken Grotesk), `archivo` (Archivo, wide for headings), or `unbounded` (Unbounded with Public Sans). The homepage heading and deck sit together in `index.html` under the comment “Homepage heading.” A deep blue hero holds that heading. The no-approved-treatment statement sits on a soft blue block with a deep blue rule. Counts under it are read from `data/trials.json` and `data/pipeline.json`. Color is `data-palette` on the `<html>` tag: `blue-gray` (default) or `blue-gray-orange`, which adds one muted warm accent for the nav underline, the hero kicker, and the first count. Research pages set `data-voice="research"` on `<body>` and use a grayer blue. The same footer, including the small-print disclaimer, is on every page. Free full text and free abstract stay small text labels. The favicon is the original CAG-helix mark. The Cajal drawing remains the social-card image.

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-font="bricolage" data-palette="blue-gray-amber">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b1f33" />
+    <meta name="theme-color" content="#1f3a5f" />
     <meta name="description" content="Inheritance, predictive testing, reproductive options, finding a genetic counselor, and talking with children about SCA3." />
     <title>For families at risk — SCA3.org</title>
     <link rel="canonical" href="https://sca3.org/families.html" />
@@ -25,34 +25,35 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="icon" href="img/mark.svg" type="image/svg+xml" />
   </head>
-  <body data-glossary>
+  <body data-glossary data-voice="family">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <div class="wrap bar">
-        <a class="brand" href="./">
-          <img class="mark" src="img/mark.svg" width="64" height="64" alt="" />
-          <span class="brand-lockup">
-            <span class="brand-name">SCA3.org</span>
-            <span class="brand-tag">Ataxin-3 research and trial tracker</span>
-          </span>
-        </a>
+      <div class="mast-meta">
+        <div class="wrap mast-meta-row">
+          <p class="mast-date"><time id="mast-date">Today</time></p>
+          <p class="mast-check">Updated daily · Trial status checked against ClinicalTrials.gov</p>
+        </div>
+      </div>
+      <div class="wrap mast-brand">
+        <a class="brand" href="./">SCA3.org</a>
+        <p class="brand-tag">Ataxin-3 research and trial tracker</p>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <span class="nav-toggle-bars" aria-hidden="true"></span>
-          Menu
+          <span class="nav-toggle-label">Menu</span>
         </button>
       </div>
       <nav id="site-nav" class="nav" aria-label="Site">
         <div class="wrap nav-inner">
           <a href="./">Home</a>
           <a href="research.html">Research</a>
-          <a href="about.html">About SCA3</a>
+          <a class="nav-highlight" href="about.html">About SCA3</a>
           <a href="trials.html">Open trials</a>
           <a href="pipeline.html">Pipeline</a>
           <a href="working.html">Who's working</a>
           <a href="stand.html">Where things stand</a>
-          <a href="families.html" aria-current="page">For families</a>
+          <a class="nav-highlight" href="families.html" aria-current="page">For families</a>
           <a href="glossary.html">Glossary</a>
-          <a href="resources.html">Resources</a>
+          <a class="nav-highlight" href="resources.html">Resources</a>
         </div>
       </nav>
     </header>
@@ -192,19 +193,22 @@
       </ol>
     </main>
     <footer class="site-footer">
-      <div class="wrap footer-grid">
-        <div>
-          <p class="fine-print">For information only, not medical advice. Summaries are generated from published abstracts. Talk with your doctor about your own care.</p>
-          <p class="credit">Social image: Santiago Ramón y Cajal, a Purkinje neuron from the human cerebellum, circa 1900. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Cajal_-_a_purkinje_neuron_from_the_human_cerebellum.jpg" rel="noopener noreferrer">Wikimedia Commons</a>.</p>
-        </div>
+      <div class="wrap">
+        <p class="updated-daily">Updated daily.</p>
         <nav class="footer-links" aria-label="Footer">
           <a href="./">Home</a>
           <a href="research.html">Research</a>
           <a href="about.html">About SCA3</a>
+          <a href="trials.html">Open trials</a>
+          <a href="pipeline.html">Pipeline</a>
+          <a href="working.html">Who's working</a>
           <a href="stand.html">Where things stand</a>
+          <a href="families.html">For families</a>
           <a href="glossary.html">Glossary</a>
           <a href="resources.html">Resources</a>
         </nav>
+        <p class="fine-print">This site is for general information only. It is not medical advice. Using this site does not create a doctor-patient relationship. It is not a substitute for a doctor. Talk with your own doctor about your care. Information here may be incomplete or out of date. Confirm trial details with ClinicalTrials.gov or the trial team. Paper summaries are generated automatically from published abstracts and may contain errors. Listing a trial, drug, or organization is not an endorsement. This site is not responsible for external sites it links to. In an emergency, call 911 or your local emergency services.</p>
+        <p class="credit">Santiago Ramón y Cajal, a Purkinje neuron from the human cerebellum, circa 1900. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Cajal_-_a_purkinje_neuron_from_the_human_cerebellum.jpg" rel="noopener noreferrer">Wikimedia Commons</a>.</p>
       </div>
     </footer>
     <script src="js/nav.js" defer></script>

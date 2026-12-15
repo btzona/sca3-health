@@ -1,16 +1,11 @@
 (() => {
   "use strict";
 
-  const svgAttrs =
-    'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
-
-  const icons = {
-    x: `<svg ${svgAttrs}><path d="M6 6l12 12M18 6 6 18"/></svg>`,
-    reddit: `<svg ${svgAttrs}><circle cx="12" cy="13.2" r="6.1"/><path d="M15.5 8.5 16.8 5.8"/><circle cx="17.6" cy="5.1" r="1" fill="currentColor" stroke="none"/><circle cx="9.6" cy="12.5" r="0.7" fill="currentColor" stroke="none"/><circle cx="14.4" cy="12.5" r="0.7" fill="currentColor" stroke="none"/><path d="M9.8 15.3c.7.55 1.4.85 2.2.85s1.5-.3 2.2-.85"/></svg>`,
-    facebook: `<svg ${svgAttrs}><path d="M14.2 7.4h-1.8c-.7 0-1.1.4-1.1 1.1V11H9.6v2.1h1.7V19h2.2v-5.9h1.7l.4-2.1h-2.1V8.7c0-.2.15-.3.4-.3h1.5"/></svg>`,
-    email: `<svg ${svgAttrs}><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4 7.5 8 6 8-6"/></svg>`,
-    copy: `<svg ${svgAttrs}><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5.5 15.5v-9A1.5 1.5 0 0 1 7 5h8"/></svg>`,
-    check: `<svg ${svgAttrs}><path d="M5 12.5 9.2 16.5 19 7.5"/></svg>`,
+  const labels = {
+    x: "X",
+    reddit: "Reddit",
+    facebook: "Facebook",
+    email: "Email",
   };
 
   function escapeAttr(value) {
@@ -37,7 +32,7 @@
     const external = href.startsWith("mailto:")
       ? ""
       : ' target="_blank" rel="noopener noreferrer"';
-    return `<a class="share-btn" href="${escapeAttr(href)}"${external} aria-label="${escapeAttr(label)}">${icons[name]}</a>`;
+    return `<a class="share-btn" href="${escapeAttr(href)}"${external} aria-label="${escapeAttr(label)}">${labels[name]}</a>`;
   }
 
   function html(url, title, options) {
@@ -52,7 +47,7 @@
       ${link("reddit", links.reddit, "Share on Reddit")}
       ${link("facebook", links.facebook, "Share on Facebook")}
       ${link("email", links.email, "Share by email")}
-      <button type="button" class="share-btn" data-copy-url="${escapeAttr(url)}" aria-label="Copy link"><span class="icon-copy">${icons.copy}</span><span class="icon-check">${icons.check}</span></button>
+      <button type="button" class="share-btn" data-copy-url="${escapeAttr(url)}" aria-label="Copy link"><span class="icon-copy">Copy</span><span class="icon-check">Copied</span></button>
     </div>`;
   }
 
