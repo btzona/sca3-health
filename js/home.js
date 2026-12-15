@@ -78,6 +78,53 @@
     return `<p class="status-mark ${escapeHtml(key)}"><span class="sq" aria-hidden="true"></span>${escapeHtml(label)}</p>`;
   }
 
+  function milestoneFrom(programs) {
+    const item = (programs || []).find((program) => /troriluzole/i.test(program.name || ""));
+    const plain = item && item.plain ? String(item.plain) : "";
+    const when = plain.match(/FDA decision target is the ([^.]+)/i);
+    if (!item || !when) return null;
+    return {
+      name: item.name,
+      when: when[1],
+      unapproved: /unapproved/i.test(plain),
+    };
+  }
+
+  function renderProgress(trialsPayload, pipelinePayload) {
+    const slot = document.getElementById("progress-row");
+    if (!slot) return;
+    if (!trialsPayload && !pipelinePayload) {
+      slot.innerHTML = `<p class="progress-loading">The latest counts could not be loaded.</p>`;
+      return;
+    }
+    const trials = (trialsPayload && trialsPayload.trials) || [];
+    const recruiting = trials.filter((trial) => trial && trial.status_key === "recruiting").length;
+    const programs = (pipelinePayload && pipelinePayload.programs) || [];
+    const milestone = milestoneFrom(programs);
+    const bits = [];
+    if (trialsPayload) {
+      bits.push(`<article class="stat">
+        <p class="stat-value">${recruiting}</p>
+        <p class="stat-label">Recruiting now</p>
+      </article>`);
+    }
+    if (pipelinePayload) {
+      bits.push(`<article class="stat">
+        <p class="stat-value">${programs.length}</p>
+        <p class="stat-label">Programs listed</p>
+      </article>`);
+    }
+    if (milestone) {
+      bits.push(`<article class="stat">
+        <p class="stat-kicker">${escapeHtml(milestone.name)}</p>
+        <p class="stat-value stat-value-text">${escapeHtml(milestone.when)}</p>
+        <p class="stat-label">FDA decision target</p>
+        ${milestone.unapproved ? `<p class="stat-note">Unapproved</p>` : ""}
+      </article>`);
+    }
+    slot.innerHTML = bits.join("");
+  }
+
   function renderTrials(payload) {
     const slot = document.getElementById("home-trials");
     if (!slot) return;
@@ -105,10 +152,14 @@
     fetch("data/articles.json", { cache: "no-store" }),
     fetch("data/summaries.json", { cache: "no-store" }).catch(() => null),
     fetch("data/trials.json", { cache: "no-store" }).catch(() => null),
+    fetch("data/pipeline.json", { cache: "no-store" }).catch(() => null),
   ])
-    .then(async ([articlesRes, summaryRes, trialsRes]) => {
-      if (trialsRes && trialsRes.ok) {
-        renderTrials(await trialsRes.json());
+    .then(async ([articlesRes, summaryRes, trialsRes, pipelineRes]) => {
+      const trialsPayload = trialsRes && trialsRes.ok ? await trialsRes.json() : null;
+      const pipelinePayload = pipelineRes && pipelineRes.ok ? await pipelineRes.json() : null;
+      renderProgress(trialsPayload, pipelinePayload);
+      if (trialsPayload) {
+        renderTrials(trialsPayload);
       } else {
         const slot = document.getElementById("home-trials");
         if (slot) slot.innerHTML = `<p>The trials list could not be loaded. <a href="trials.html">Open trials</a>.</p>`;

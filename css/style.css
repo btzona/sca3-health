@@ -1,84 +1,103 @@
-/* SCA3.org — airy pages for families, with a quieter research accent.
-   Newsreader for headlines, Libre Franklin for text. Both are SIL OFL.
-   No gradients, glows, shadows, or pills.
-
-   Palette is one setting on <html data-palette>:
-   sage (default), blue, or plum.
-   Family pages use the warmer accent. Research pages set
-   data-voice="research" on <body> and use the cooler accent. */
+/* SCA3.org — sans-serif only. Sunrise color on a light page.
+   Font pairing is one setting on <html data-font>:
+   bricolage (default), archivo, or unbounded.
+   No serif faces. No gradients, glows, shadows, or pills. */
 
 @font-face {
-  font-family: Newsreader;
-  src: url("../fonts/newsreader-latin.woff2") format("woff2");
-  font-weight: 200 800;
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque-normal.woff2") format("woff2");
+  font-weight: 500 800;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: Newsreader;
-  src: url("../fonts/newsreader-italic-latin.woff2") format("woff2");
-  font-weight: 200 800;
+  font-family: "Hanken Grotesk";
+  src: url("../fonts/hanken-grotesk-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../fonts/hanken-grotesk-italic.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: "Libre Franklin";
-  src: url("../fonts/libre-franklin-latin.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: Archivo;
+  src: url("../fonts/archivo-normal.woff2") format("woff2");
+  font-weight: 400 800;
+  font-stretch: 62% 125%;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Libre Franklin";
-  src: url("../fonts/libre-franklin-italic-latin.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: Unbounded;
+  src: url("../fonts/unbounded-normal.woff2") format("woff2");
+  font-weight: 500 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("../fonts/public-sans-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("../fonts/public-sans-italic.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: italic;
   font-display: swap;
 }
 
 :root,
-[data-palette="sage"] {
-  /* Warm family accent is terracotta. Cooler research accent is sage. */
-  --accent-family: #8c4030;
-  --accent-research: #1e5c45;
-  --paper: #fffcfa;
-  --ink: #2a2724;
-  --muted: #5c564e;
-  --faint: #5e584f;
-  --rule: #e6e1d8;
-  --rule-strong: #d5cfc6;
-  --notyet: #5c564e;
-  --paused: #7a4a0c;
+[data-font="bricolage"] {
+  --display: "Bricolage Grotesque", "Avenir Next", sans-serif;
+  --sans: "Hanken Grotesk", "Avenir Next", sans-serif;
 }
 
-[data-palette="blue"] {
-  /* Warm family accent is coral. Cooler research accent is blue. */
-  --accent-family: #a33b32;
-  --accent-research: #1d5784;
+[data-font="archivo"] {
+  --display: Archivo, "Avenir Next", sans-serif;
+  --sans: Archivo, "Avenir Next", sans-serif;
 }
 
-[data-palette="plum"] {
-  /* Warm family accent is honey. Cooler research accent is plum. */
-  --accent-family: #7a5010;
-  --accent-research: #6b2456;
+[data-font="unbounded"] {
+  --display: Unbounded, "Avenir Next", sans-serif;
+  --sans: "Public Sans", "Avenir Next", sans-serif;
 }
 
 :root {
-  --accent: var(--accent-family);
+  --deep: #0b4f4c;
+  --orange: #c2410c;
+  --coral: #b4332c;
+  --sun: #f5c400;
+  --ink: #1c1917;
+  --paper: #fffdf8;
+  --muted: #3f3a36;
+  --faint: #4a453f;
+  --rule: #eadfd0;
+  --rule-strong: #d9cbb8;
+  --notyet: #3f3a36;
+  --paused: #8a4b08;
+  --accent: var(--orange);
   --navy: var(--ink);
   --max: 82rem;
-  --sans: "Libre Franklin", "Segoe UI", system-ui, sans-serif;
-  --display: Newsreader, Georgia, "Times New Roman", serif;
 }
 
 body {
-  --accent: var(--accent-family);
-  --teal: var(--accent);
+  --accent: var(--orange);
+  --teal: var(--orange);
+  --tint: #fff4d4;
 }
 
 body[data-voice="research"] {
-  --accent: var(--accent-research);
-  --teal: var(--accent);
+  --accent: var(--deep);
+  --teal: var(--deep);
+  --tint: #e5f3f1;
 }
 
 *,
@@ -2045,8 +2064,8 @@ main.stack > p {
 
 .lead-figure img {
   width: auto;
-  max-width: min(100%, 26rem);
-  max-height: 22rem;
+  max-width: min(100%, 22rem);
+  max-height: 15rem;
   object-fit: contain;
   object-position: left top;
 }
@@ -2175,6 +2194,147 @@ main.stack > p {
   color: var(--accent-family);
 }
 
+/* Palette carries the page: band, tints, rules, underlines. */
+
+.site-header {
+  border-top: 7px solid var(--accent);
+}
+
+.mast-brand {
+  border-bottom-color: var(--rule);
+}
+
+.nav {
+  border-bottom: 2px solid var(--accent);
+}
+
+.nav a[aria-current="page"] {
+  border-bottom-color: var(--accent);
+  border-bottom-width: 2px;
+}
+
+.section-label,
+.month-label {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+.month-label::after {
+  background: var(--accent);
+}
+
+.kicker,
+.eyebrow {
+  color: var(--accent);
+}
+
+.page-hero,
+.hero {
+  background: var(--tint);
+  border-bottom: 3px solid var(--accent);
+}
+
+.start {
+  background: var(--tint);
+  padding: 1.45rem 0 1.6rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.start h2 {
+  color: var(--accent);
+  margin: 0 0 0.85rem;
+}
+
+.doors {
+  border-top: 0;
+  margin-top: 0;
+}
+
+.door {
+  border-top: 3px solid var(--accent);
+  padding-top: 0.8rem;
+}
+
+.door + .door {
+  border-left-color: var(--accent);
+}
+
+.door-links {
+  border-top-color: var(--accent);
+}
+
+.door-links a {
+  border-bottom-color: color-mix(in srgb, var(--accent) 35%, var(--paper));
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.16em;
+}
+
+.treatment,
+.why {
+  background: var(--tint);
+  border-left: 4px solid var(--accent);
+  padding: 1.05rem 1.15rem 1.1rem;
+}
+
+.why {
+  padding-top: 1.05rem;
+}
+
+.deck a,
+.treatment a,
+.why a,
+.lede a,
+.prose a,
+.excerpt a,
+.see-all a,
+.working-line a,
+.figcaption a,
+.latest a,
+.home-trials a,
+.card a,
+.trial-card a,
+.pipe-card a,
+.org-card a,
+.resource-card a,
+.glossary-list a,
+.board-panel a,
+.family-home,
+.outlink,
+.oa {
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 1px;
+}
+
+.card h3 a,
+.trial-card h3 a,
+.ruled h3 a,
+.latest h3 a,
+.home-trials h3 a,
+.pipe-card h3 a,
+.org-card h3 a,
+.resource-card h2 a {
+  text-decoration: none;
+}
+
+.card h3 a:hover,
+.trial-card h3 a:hover,
+.ruled h3 a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+
+.site-footer {
+  background: var(--tint);
+  border-top: 4px solid var(--accent);
+}
+
+.home-trials .section-label {
+  border-bottom: 2px solid var(--accent);
+}
+
 .start {
   padding: 2.2rem 0 1rem;
 }
@@ -2297,4 +2457,450 @@ main.stack > p {
 
 .footer-links a:hover {
   color: var(--accent);
+}
+
+/* Sunrise color and sans headings. These rules come last. */
+
+body,
+button,
+input,
+textarea,
+select,
+summary {
+  font-family: var(--sans);
+  font-style: normal;
+}
+
+h1, h2, h3, h4,
+.brand,
+.stat-value,
+.door h3,
+.card h3,
+.trial-card h3,
+.ruled h3,
+.pipe-card h3,
+.org-card h3,
+.glossary-list h2,
+.resource-card h2,
+.board-panel h3,
+.board-program h3,
+.stand-board h2,
+.prose h2,
+.prose h3,
+.board-lead,
+.stock-figure,
+.working-line,
+.page-hero h1,
+.hero-band h1,
+.start h2 {
+  font-family: var(--display);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+[data-font="archivo"] :is(
+  h1, h2, h3, h4, .brand, .stat-value, .door h3, .card h3, .trial-card h3,
+  .ruled h3, .pipe-card h3, .org-card h3, .glossary-list h2, .resource-card h2,
+  .page-hero h1, .hero-band h1, .start h2, .working-line, .stock-figure
+) {
+  font-stretch: 125%;
+}
+
+.brand-tag,
+.sign,
+.deck,
+.lede,
+.excerpt {
+  font-family: var(--sans);
+}
+
+.sign {
+  font-style: italic;
+  font-weight: 560;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.site-header {
+  background: #fff;
+  border-top: 8px solid var(--orange);
+}
+
+.brand {
+  color: var(--deep);
+  font-size: clamp(2.1rem, 3.4vw, 2.8rem);
+  font-weight: 750;
+}
+
+.brand-tag {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.nav {
+  background: #fff;
+  border-bottom: 7px solid var(--deep);
+}
+
+.nav a {
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.nav a.nav-highlight,
+.nav a[aria-current="page"] {
+  color: var(--orange);
+  border-bottom-color: var(--orange);
+}
+
+body[data-voice="research"] .nav a.nav-highlight,
+body[data-voice="research"] .nav a[aria-current="page"] {
+  color: var(--deep);
+  border-bottom-color: var(--deep);
+}
+
+.hero-band {
+  background: var(--deep);
+  color: #fff;
+  padding: 2.1rem 0 2.3rem;
+}
+
+.hero-band .kicker {
+  color: var(--sun);
+}
+
+.hero-band h1 {
+  color: #fff;
+  max-width: 16em;
+  margin: 0.3rem 0 0;
+  font-size: clamp(2.4rem, 4.4vw, 3.5rem);
+  line-height: 1.05;
+  font-weight: 750;
+}
+
+.hero-band .deck {
+  color: #fff;
+  max-width: 40rem;
+  margin-top: 0.9rem;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.hero-band .treatment {
+  background: var(--sun);
+  color: var(--ink);
+  border-left: 0;
+  margin-top: 1.4rem;
+  max-width: 44rem;
+  padding: 1rem 1.15rem 1.1rem;
+}
+
+.hero-band .treatment h2,
+.hero-band .treatment p {
+  color: var(--ink);
+}
+
+.hero-band .treatment h2 {
+  font-weight: 750;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+}
+
+.hero-band a {
+  color: #fff3bf;
+}
+
+.hero-band .hope-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.35rem;
+  padding: 0.4rem 0.85rem;
+  background: var(--deep);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 0;
+  font-weight: 750;
+}
+
+.hero-band .hope-link a:hover {
+  background: var(--coral);
+  color: #fff;
+}
+
+.hero-band .share-label,
+.hero-band .share-btn {
+  color: #fff3bf;
+}
+
+.progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.progress-loading {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.stat {
+  margin: 0;
+  padding: 1.15rem 1.25rem 1.25rem;
+  min-height: 8.5rem;
+}
+
+.stat:nth-child(1) { background: var(--orange); color: #fff; }
+.stat:nth-child(2) { background: var(--sun); color: var(--ink); }
+.stat:nth-child(3) { background: var(--coral); color: #fff; }
+
+.stat-kicker,
+.stat-label,
+.stat-note {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stat-value {
+  margin: 0.2rem 0 0.15rem;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  line-height: 1;
+  font-weight: 750;
+}
+
+.stat-value-text {
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-transform: none;
+}
+
+.stat a { color: inherit; }
+
+.start {
+  background: #fff;
+  border-bottom: 0;
+  padding: 1.7rem 0 1.5rem;
+}
+
+.start h2 {
+  color: var(--deep);
+  font-size: clamp(2rem, 3.5vw, 2.7rem);
+  margin: 0 0 0.9rem;
+}
+
+.doors { border-top: 0; margin-top: 0; }
+
+.door {
+  border-top: 8px solid var(--orange);
+  padding: 0.9rem 1.2rem 0.4rem 0;
+  background: transparent;
+}
+
+.door + .door { border-left-color: var(--sun); }
+
+.door h3 {
+  font-size: 1.55rem;
+  color: var(--ink);
+}
+
+.door-links { border-top: 0; }
+
+.door-links a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: 0.35rem 0;
+  padding: 0.35rem 0.75rem;
+  background: var(--deep);
+  color: #fff;
+  text-decoration: none;
+  border: 0;
+  border-radius: 0;
+  font-weight: 700;
+}
+
+.door-links a:hover {
+  background: var(--orange);
+  color: #fff;
+}
+
+.note-band {
+  background: var(--sun);
+  color: var(--ink);
+  padding: 1.6rem 0 1.8rem;
+}
+
+.note-layout {
+  display: grid;
+  gap: 1.25rem 2rem;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .note-layout { grid-template-columns: minmax(0, 1.4fr) minmax(12rem, 0.6fr); }
+}
+
+.note-band .section-label,
+.note-band h2 {
+  color: var(--deep);
+  border-bottom: 0;
+}
+
+.note-band p { margin: 0.7rem 0 0; font-size: 1.08rem; line-height: 1.55; }
+.note-band .sign { color: var(--deep); }
+
+.note-band .lead-figure { margin: 0; }
+.note-band .lead-figure img {
+  max-width: 16rem;
+  max-height: 14rem;
+  width: auto;
+}
+.note-band figcaption { color: var(--ink); max-width: 16rem; }
+.note-band figcaption a { color: var(--deep); }
+
+.latest-band,
+.home-trials {
+  background: #fff;
+  padding: 1.5rem 0 1.2rem;
+}
+
+.section-label,
+.kicker,
+.eyebrow,
+.month-label {
+  color: var(--orange);
+  border-bottom-color: var(--orange);
+  font-family: var(--sans);
+  font-weight: 750;
+}
+
+body[data-voice="research"] .section-label,
+body[data-voice="research"] .kicker,
+body[data-voice="research"] .eyebrow,
+body[data-voice="research"] .month-label {
+  color: var(--deep);
+  border-bottom-color: var(--deep);
+}
+
+.month-label::after { background: currentColor; }
+
+.page-hero,
+.hero {
+  background: var(--sun);
+  color: var(--ink);
+  border-bottom: 8px solid var(--orange);
+  padding: 2rem 0 1.7rem;
+}
+
+.page-hero h1,
+.page-hero .lede,
+.page-hero .eyebrow,
+.hero h1 {
+  color: var(--ink);
+}
+
+body[data-voice="research"] .page-hero,
+body[data-voice="research"] .hero {
+  background: var(--deep);
+  color: #fff;
+  border-bottom-color: var(--orange);
+}
+
+body[data-voice="research"] .page-hero h1,
+body[data-voice="research"] .page-hero .lede,
+body[data-voice="research"] .page-hero .eyebrow,
+body[data-voice="research"] .hero h1,
+body[data-voice="research"] .hero .lede {
+  color: #fff;
+}
+
+body[data-voice="research"] .page-hero a,
+body[data-voice="research"] .hero a {
+  color: #fff3bf;
+}
+
+.see-all a,
+.working-line a,
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.85rem;
+  background: var(--orange);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 0;
+  font-weight: 750;
+}
+
+body[data-voice="research"] .see-all a,
+body[data-voice="research"] .more {
+  background: var(--deep);
+  color: #fff;
+}
+
+.see-all a:hover,
+.working-line a:hover,
+.more:hover {
+  background: var(--deep);
+  color: #fff;
+}
+
+body[data-voice="research"] .see-all a:hover,
+body[data-voice="research"] .more:hover {
+  background: var(--orange);
+  color: #fff;
+}
+
+.site-footer {
+  background: var(--deep);
+  color: #f7f3ea;
+  border-top: 8px solid var(--orange);
+  padding: 1.6rem 0 2rem;
+}
+
+.site-footer a { color: #fff3bf; }
+.site-footer .fine-print {
+  color: #f7f3ea;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  max-width: 52rem;
+}
+.site-footer .credit,
+.site-footer .updated-daily { color: #fff3bf; }
+.footer-links a { color: #fff; font-weight: 700; }
+.footer-links a:hover { color: var(--sun); }
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 3px solid #1c1917;
+  outline-offset: 3px;
+}
+
+.hero-band :focus-visible,
+.site-footer :focus-visible,
+.door-links a:focus-visible,
+.stat :focus-visible,
+.hero-band .hope-link a:focus-visible {
+  outline-color: #fff6d0;
+}
+
+@media (max-width: 800px) {
+  .progress { grid-template-columns: 1fr; }
+  .door + .door { border-left: 0; }
 }

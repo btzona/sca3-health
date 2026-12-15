@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-palette="sage">
+<html lang="en" data-font="bricolage">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fffcfa" />
+    <meta name="theme-color" content="#0b4f4c" />
     <meta
       name="description"
       content="SCA3: the disease, the open trials, and the research."
@@ -74,51 +74,30 @@
     </header>
 
     <main id="main">
-      <section class="feature-wrap" aria-labelledby="welcome-title">
-        <div class="wrap feature-layout">
-          <div class="featured">
-            <figure class="lead-figure">
-              <img
-                src="img/cajal-purkinje.webp"
-                alt="Ink drawing of a Purkinje neuron from the human cerebellum, by Santiago Ramón y Cajal."
-              />
-              <figcaption>
-                Santiago Ramón y Cajal, a Purkinje neuron from the human cerebellum, circa 1900.
-                Public domain, via
-                <a href="https://commons.wikimedia.org/wiki/File:Cajal_-_a_purkinje_neuron_from_the_human_cerebellum.jpg" rel="noopener noreferrer">Wikimedia Commons</a>.
-              </figcaption>
-            </figure>
-            <p class="kicker">Where the research stands</p>
-            <!-- Homepage heading. Edit the h1 and the deck in this block. -->
-            <h1 id="welcome-title">Where SCA3 research stands today</h1>
-            <p class="deck">Clinical trials checked against the official registries, and new papers in plain English. Updated daily. SCA3 is also called Machado-Joseph disease.</p>
-            <section class="treatment" id="hope-banner" aria-labelledby="hope-title">
-              <h2 id="hope-title">There is no approved treatment yet that stops or slows SCA3.</h2>
-              <p>
-                As of <time id="hope-date">the latest refresh</time>, no medicine has been approved anywhere to change the course of the disease. Doctors can treat many of the symptoms, and physical therapy can help people stay active longer.
-              </p>
-              <p class="hope-link"><a href="pipeline.html">What's being tested now</a></p>
-            </section>
-            <section class="why" aria-labelledby="why-title">
-              <h2 class="section-label" id="why-title">Why this site exists</h2>
-              <p>
-                I have two daughters. Their mother died of SCA3 at 42, and each of them has a 50/50 chance of inheriting it. I built this site for them first, so they'll always have a clear, honest picture of where the research stands. It's also for every family living with SCA3 and everyone working to end it.
-              </p>
-              <p class="sign">— A father</p>
-            </section>
-            <div
-              class="share-mount"
-              data-share-url="https://sca3.org/"
-              data-share-title="SCA3.org — Ataxin-3 research and trial tracker"
-              data-share-label="Share this page"
-            ></div>
-          </div>
-          <aside class="latest" aria-labelledby="new-title">
-            <h2 class="section-label" id="new-title">What's new</h2>
-            <div id="new-root"><p>Loading the latest items…</p></div>
-            <p class="see-all"><a href="research.html">See all research</a></p>
-          </aside>
+      <section class="hero-band" aria-labelledby="welcome-title">
+        <div class="wrap">
+          <p class="kicker">Where the research stands</p>
+          <!-- Homepage heading. Edit the h1 and the deck in this block. -->
+          <h1 id="welcome-title">Where SCA3 research stands today</h1>
+          <p class="deck">Clinical trials checked against the official registries, and new papers in plain English. Updated daily. SCA3 is also called Machado-Joseph disease.</p>
+          <section class="treatment" id="hope-banner" aria-labelledby="hope-title">
+            <h2 id="hope-title">There is no approved treatment yet that stops or slows SCA3.</h2>
+            <p>
+              As of <time id="hope-date">the latest refresh</time>, no medicine has been approved anywhere to change the course of the disease. Doctors can treat many of the symptoms, and physical therapy can help people stay active longer.
+            </p>
+            <p class="hope-link"><a href="pipeline.html">What's being tested now</a></p>
+          </section>
+          <div
+            class="share-mount"
+            data-share-url="https://sca3.org/"
+            data-share-title="SCA3.org — Ataxin-3 research and trial tracker"
+            data-share-label="Share this page"
+          ></div>
         </div>
+      </section>
+
+      <section class="progress" id="progress-row" aria-label="From the latest refresh">
+        <p class="progress-loading">Loading the latest counts…</p>
       </section>
 
       <section class="start" aria-labelledby="start-title">
@@ -157,6 +136,37 @@
         </div>
       </section>
 
+      <section class="note-band" aria-labelledby="why-title">
+        <div class="wrap note-layout">
+          <div>
+            <h2 class="section-label" id="why-title">Why this site exists</h2>
+            <p>
+              I have two daughters. Their mother died of SCA3 at 42, and each of them has a 50/50 chance of inheriting it. I built this site for them first, so they'll always have a clear, honest picture of where the research stands. It's also for every family living with SCA3 and everyone working to end it.
+            </p>
+            <p class="sign">— A father</p>
+          </div>
+          <figure class="lead-figure">
+            <img
+              src="img/cajal-purkinje.webp"
+              alt="Ink drawing of a Purkinje neuron from the human cerebellum, by Santiago Ramón y Cajal."
+            />
+            <figcaption>
+              Santiago Ramón y Cajal, a Purkinje neuron from the human cerebellum, circa 1900.
+              Public domain, via
+              <a href="https://commons.wikimedia.org/wiki/File:Cajal_-_a_purkinje_neuron_from_the_human_cerebellum.jpg" rel="noopener noreferrer">Wikimedia Commons</a>.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="latest-band" aria-labelledby="new-title">
+        <div class="wrap">
+          <h2 class="section-label" id="new-title">What's new</h2>
+          <div id="new-root"><p>Loading the latest items…</p></div>
+          <p class="see-all"><a href="research.html">See all research</a></p>
+        </div>
+      </section>
+
       <section class="home-trials" aria-labelledby="trials-title">
         <div class="wrap">
           <h2 class="section-label" id="trials-title">Open trials</h2>
@@ -170,22 +180,23 @@
       </p>
     </main>
 
-    <footer class="site-footer home-footer">
+    <footer class="site-footer">
       <div class="wrap">
-        <p class="fine-print">For information only, not medical advice. Summaries are generated from published abstracts. Talk with your doctor about your own care.</p>
         <p class="updated-daily">Updated daily.</p>
-        <nav class="footer-links" aria-label="Support">
-          <a href="families.html">For families</a>
-          <a href="families.html#counseling">Counseling and testing</a>
-          <a href="resources.html">Support and organizations</a>
-          <a href="about.html">About SCA3</a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="./">Home</a>
           <a href="research.html">Research</a>
+          <a href="about.html">About SCA3</a>
+          <a href="trials.html">Open trials</a>
+          <a href="pipeline.html">Pipeline</a>
+          <a href="working.html">Who's working</a>
+          <a href="stand.html">Where things stand</a>
+          <a href="families.html">For families</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="resources.html">Resources</a>
         </nav>
-        <p class="credit">
-          Drawing in the welcome: Santiago Ramón y Cajal, a Purkinje neuron from the human cerebellum, circa 1900.
-          Public domain, via
-          <a href="https://commons.wikimedia.org/wiki/File:Cajal_-_a_purkinje_neuron_from_the_human_cerebellum.jpg" rel="noopener noreferrer">Wikimedia Commons</a>.
-        </p>
+        <p class="fine-print">This site is for general information only. It is not medical advice. Using this site does not create a doctor-patient relationship. It is not a substitute for a doctor. Talk with your own doctor about your care. Information here may be incomplete or out of date. Confirm trial details with ClinicalTrials.gov or the trial team. Paper summaries are generated automatically from published abstracts and may contain errors. Listing a trial, drug, or organization is not an endorsement. This site is not responsible for external sites it links to. In an emergency, call 911 or your local emergency services.</p>
+        <p class="credit">Santiago Ramón y Cajal, a Purkinje neuron from the human cerebellum, circa 1900. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Cajal_-_a_purkinje_neuron_from_the_human_cerebellum.jpg" rel="noopener noreferrer">Wikimedia Commons</a>.</p>
       </div>
     </footer>
     <script src="js/nav.js" defer></script>
