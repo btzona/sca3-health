@@ -2591,9 +2591,58 @@ body {
 }
 
 .hero-band {
-  background: var(--hero);
+  position: relative;
+  overflow: hidden;
+  background-color: var(--hero);
+  background-image: url("../img/net.svg");
+  background-size: 240px 240px;
   color: #fff;
   padding: 2.1rem 0 2.3rem;
+}
+
+.hero-band::before,
+.hero-band::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-band::before {
+  width: 26rem;
+  height: 26rem;
+  border: 1px solid rgba(234, 241, 248, 0.28);
+  right: 6%;
+  top: -9rem;
+}
+
+.hero-band::after {
+  width: 16rem;
+  height: 16rem;
+  border: 1px solid rgba(234, 241, 248, 0.18);
+  border-left-color: transparent;
+  border-bottom-color: transparent;
+  right: 22%;
+  bottom: -8rem;
+}
+
+.hero-band .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-neuron {
+  position: absolute;
+  z-index: 0;
+  right: -16%;
+  top: -12%;
+  height: 132%;
+  width: auto;
+  max-width: none;
+  opacity: 0.5;
+  pointer-events: none;
+  user-select: none;
 }
 
 .hero-band .kicker {
@@ -2666,6 +2715,8 @@ body {
 .progress {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  background-image: url("../img/net.svg");
+  background-size: 180px 180px;
 }
 
 .progress-loading {
@@ -2680,12 +2731,18 @@ body {
   margin: 0;
   padding: 1.15rem 1.25rem 1.25rem;
   min-height: 8.5rem;
+  background-image: url("../img/net.svg");
+  background-size: 170px 170px;
 }
 
-.stat:nth-child(1) { background: var(--stat-1); color: #fff; }
+.stat:nth-child(1) { background-color: var(--stat-1); color: #fff; }
 .stat:nth-child(1) .stat-value { color: var(--mark); }
-.stat:nth-child(2) { background: var(--stat-2); color: var(--heading); }
-.stat:nth-child(3) { background: var(--stat-3); color: #fff; }
+.stat:nth-child(2) {
+  background-color: var(--stat-2);
+  background-image: url("../img/net-light.svg");
+  color: var(--heading);
+}
+.stat:nth-child(3) { background-color: var(--stat-3); color: #fff; }
 
 .stat-kicker,
 .stat-label,
@@ -2763,7 +2820,9 @@ body {
 }
 
 .note-band {
-  background: var(--note);
+  background-color: var(--note);
+  background-image: url("../img/net-light.svg");
+  background-size: 220px 220px;
   color: var(--ink);
   padding: 1.6rem 0 1.8rem;
 }
@@ -2787,14 +2846,12 @@ body {
 .note-band p { margin: 0.7rem 0 0; font-size: 1.08rem; line-height: 1.55; }
 .note-band .sign { color: var(--heading); }
 
-.note-band .lead-figure { margin: 0; }
-.note-band .lead-figure img {
-  max-width: 16rem;
-  max-height: 14rem;
-  width: auto;
+.note-motif {
+  width: min(100%, 13rem);
+  height: auto;
+  justify-self: end;
+  opacity: 0.72;
 }
-.note-band figcaption { color: var(--ink); max-width: 16rem; }
-.note-band figcaption a { color: var(--mid); }
 
 .latest-band,
 .home-trials {
@@ -2824,10 +2881,44 @@ body[data-voice="research"] .month-label {
 
 .page-hero,
 .hero {
+  position: relative;
+  overflow: hidden;
   background: var(--soft);
   color: var(--heading);
   border-bottom: 6px solid var(--deep);
   padding: 2rem 0 1.7rem;
+}
+
+.page-hero .wrap,
+.hero .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-voice="research"] .page-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -4.5rem;
+  top: -1.5rem;
+  width: 18rem;
+  height: 16rem;
+  background: url("../img/cajal-line.png") right center / contain no-repeat;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+body[data-voice="research"] .page-hero::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 9rem;
+  height: 9rem;
+  border: 1px solid rgba(234, 241, 248, 0.35);
+  border-radius: 50%;
+  right: 11rem;
+  top: -3.5rem;
+  pointer-events: none;
 }
 
 .page-hero h1,
@@ -2916,4 +3007,23 @@ input:focus-visible {
 @media (max-width: 800px) {
   .progress { grid-template-columns: 1fr; }
   .door + .door { border-left: 0; }
+  .hero-band { padding-bottom: 8.5rem; }
+  .hero-neuron {
+    right: -22%;
+    top: auto;
+    bottom: -1.2rem;
+    height: 11rem;
+    opacity: 0.5;
+  }
+  .hero-band::before { right: -6rem; top: -4rem; width: 16rem; height: 16rem; }
+  .hero-band::after { display: none; }
+  .note-layout { grid-template-columns: 1fr; }
+  .note-motif { justify-self: start; width: 8.5rem; }
+  body[data-voice="research"] .page-hero::before {
+    width: 8.5rem;
+    height: 8rem;
+    right: -1.5rem;
+    opacity: 0.32;
+  }
+  body[data-voice="research"] .page-hero::after { display: none; }
 }
