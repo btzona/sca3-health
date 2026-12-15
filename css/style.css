@@ -72,8 +72,9 @@
 }
 
 :root,
-[data-palette="blue-gray"] {
-  /* Blues and slate only. Warm mark matches the deep blue. */
+[data-palette="blue-gray-amber"],
+[data-palette="blue-gray-orange"] {
+  /* Calm blue and slate, with a spare amber accent. This is the default. */
   --deep: #1f3a5f;
   --mid: #3d6a9e;
   --soft: #eaf1f8;
@@ -90,9 +91,14 @@
   --rule-strong: #d5dbe3;
   --notyet: #5c6774;
   --paused: #4a6278;
-  --mark: #ffffff;
+  /* #F0B95A on #1F3A5F is 6.45:1. #8A5A00 on white is 5.93:1. #B7791F is for bars, not small text. */
+  --mark: #f0b95a;
   --mark-on-dark: #eaf1f8;
-  --mark-line: #3d6a9e;
+  --mark-line: #b7791f;
+  --amber: #e8b04b;
+  --amber-bright: #f0b95a;
+  --amber-bar: #b7791f;
+  --amber-ink: #8a5a00;
   --hero: #1f3a5f;
   --note: #eaf1f8;
   --stat-1: #1f3a5f;
@@ -100,11 +106,15 @@
   --stat-3: #3f4a56;
 }
 
-[data-palette="blue-gray-orange"] {
-  /* Same blues. One muted warm accent, only for the underline, kicker, and key number. */
-  --mark: #d9822b;
-  --mark-on-dark: #d9a066;
-  --mark-line: #d9822b;
+[data-palette="blue-gray"] {
+  /* Same blues, with the warm accent turned off. */
+  --mark: #ffffff;
+  --mark-on-dark: #eaf1f8;
+  --mark-line: #3d6a9e;
+  --amber: #d5e4f4;
+  --amber-bright: #ffffff;
+  --amber-bar: #1f3a5f;
+  --amber-ink: #3d6a9e;
 }
 
 :root {
@@ -3043,4 +3053,126 @@ input:focus-visible {
     opacity: 0.32;
   }
   body[data-voice="research"] .page-hero::after { display: none; }
+}
+
+/* Amber accents. Short bars, thin rules, and numbers on dark bands. No large fills. */
+
+.site-header {
+  border-top: 3px solid var(--amber-bar);
+}
+
+.nav a[aria-current="page"],
+.nav a.nav-highlight[aria-current="page"] {
+  border-bottom-color: var(--amber-bar);
+}
+
+.nav a:hover {
+  border-bottom-color: var(--amber-bar);
+}
+
+.kicker,
+.section-label,
+.eyebrow,
+.start h2,
+.stand-board h2,
+.stage h2,
+body[data-voice="research"] .prose h2,
+body[data-voice="research"] main > section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.kicker::before,
+.section-label::before,
+.eyebrow::before,
+.start h2::before,
+.stand-board h2::before,
+.stage h2::before,
+.month-label::before,
+body[data-voice="research"] .prose h2::before,
+body[data-voice="research"] main > section > h2::before {
+  content: "";
+  flex: none;
+  width: 3px;
+  height: 0.85em;
+  background: var(--amber-bar);
+}
+
+.hero-band .kicker::before,
+body[data-voice="research"] .page-hero .eyebrow::before {
+  background: var(--amber);
+}
+
+.month-label::before {
+  height: 0.85em;
+}
+
+.start h2 {
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.42rem;
+  border-bottom: 2px solid var(--amber-bar);
+}
+
+.start h2::before {
+  height: 0.72em;
+}
+
+.hero-band .treatment {
+  border-left-color: var(--amber-bar);
+}
+
+.stat:nth-child(1) .stat-value,
+.stat:nth-child(3) .stat-value {
+  color: var(--amber-bright);
+}
+
+html:not([data-palette="blue-gray"]) .hero-band {
+  background-image: url("../img/net-amber.svg"), url("../img/net.svg");
+  background-size: 240px 240px, 240px 240px;
+}
+
+.prose a,
+.sources a,
+.lede a,
+.deck a,
+.working-line a,
+.card h3 a,
+.trial-card h3 a,
+.ruled h3 a,
+.term,
+.outlink,
+.oa,
+main p a,
+main li a {
+  text-decoration-color: var(--amber-bar);
+}
+
+.prose a:hover,
+.sources a:hover,
+.lede a:hover,
+.deck a:hover,
+.working-line a:hover,
+.card h3 a:hover,
+.trial-card h3 a:hover,
+.ruled h3 a:hover,
+.section-label a:hover,
+.excerpt a:hover,
+main p a:hover {
+  color: var(--amber-ink);
+  text-decoration-color: var(--amber-bar);
+}
+
+.hero-band .deck a,
+.hero-band .lede a,
+body[data-voice="research"] .page-hero a,
+.site-footer a {
+  text-decoration-color: var(--amber);
+}
+
+.site-footer a:hover,
+.footer-links a:hover {
+  color: var(--amber-bright);
 }
