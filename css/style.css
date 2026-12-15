@@ -2635,12 +2635,12 @@ body {
 .hero-neuron {
   position: absolute;
   z-index: 0;
-  right: -16%;
-  top: -12%;
-  height: 132%;
+  right: -6%;
+  top: 1%;
+  height: 97%;
   width: auto;
   max-width: none;
-  opacity: 0.5;
+  opacity: 0.4;
   pointer-events: none;
   user-select: none;
 }
@@ -2820,11 +2820,39 @@ body {
 }
 
 .note-band {
+  position: relative;
+  overflow: hidden;
   background-color: var(--note);
   background-image: url("../img/net-light.svg");
   background-size: 220px 220px;
   color: var(--ink);
   padding: 1.6rem 0 1.8rem;
+}
+
+.note-band::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -11rem;
+  top: -45%;
+  width: 30rem;
+  height: 190%;
+  background-color: var(--deep);
+  -webkit-mask-image: url("../img/cajal-line.png");
+  mask-image: url("../img/cajal-line.png");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.note-band .wrap {
+  position: relative;
+  z-index: 1;
 }
 
 .note-layout {
@@ -2833,9 +2861,7 @@ body {
   align-items: center;
 }
 
-@media (min-width: 860px) {
-  .note-layout { grid-template-columns: minmax(0, 1.4fr) minmax(12rem, 0.6fr); }
-}
+.note-layout { display: block; max-width: 46rem; }
 
 .note-band .section-label,
 .note-band h2 {
@@ -2846,12 +2872,6 @@ body {
 .note-band p { margin: 0.7rem 0 0; font-size: 1.08rem; line-height: 1.55; }
 .note-band .sign { color: var(--heading); }
 
-.note-motif {
-  width: min(100%, 13rem);
-  height: auto;
-  justify-self: end;
-  opacity: 0.72;
-}
 
 .latest-band,
 .home-trials {
@@ -3007,18 +3027,15 @@ input:focus-visible {
 @media (max-width: 800px) {
   .progress { grid-template-columns: 1fr; }
   .door + .door { border-left: 0; }
-  .hero-band { padding-bottom: 8.5rem; }
   .hero-neuron {
-    right: -22%;
-    top: auto;
-    bottom: -1.2rem;
-    height: 11rem;
-    opacity: 0.5;
+    right: -36%;
+    top: -4%;
+    bottom: auto;
+    height: 78%;
+    opacity: 0.2;
   }
   .hero-band::before { right: -6rem; top: -4rem; width: 16rem; height: 16rem; }
   .hero-band::after { display: none; }
-  .note-layout { grid-template-columns: 1fr; }
-  .note-motif { justify-self: start; width: 8.5rem; }
   body[data-voice="research"] .page-hero::before {
     width: 8.5rem;
     height: 8rem;
