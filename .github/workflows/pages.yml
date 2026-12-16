@@ -1,5 +1,5 @@
 # Refresh SCA3 sources, then publish the static site to GitHub Pages.
-# Runs daily, on every push to main, and on demand from the Actions tab.
+# Runs weekly, on every push to main, and on demand from the Actions tab.
 #
 # configure-pages is called with enablement: true so it will try to turn Pages
 # on when the site does not exist yet. Creating a Pages site requires a token
@@ -15,8 +15,8 @@ on:
     branches:
       - main
   schedule:
-    # Daily, a few minutes past the hour so it misses the cron stampede.
-    - cron: "23 14 * * *"
+    # Wednesday 8:00 PM America/Phoenix. Phoenix is UTC-7 all year, so that is Thursday 03:00 UTC.
+    - cron: "0 3 * * 4"
   workflow_dispatch:
 
 permissions:

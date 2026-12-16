@@ -108,6 +108,6 @@
     })
     .catch(() => {
       if (statusEl) statusEl.textContent = "The trials file could not be loaded.";
-      root.innerHTML = '<div class="empty" role="alert">data/trials.json is missing. The daily refresh writes it.</div>';
+      root.innerHTML = '<div class="empty" role="alert">data/trials.json is missing. The weekly refresh writes it.</div>';
     });
 })();
