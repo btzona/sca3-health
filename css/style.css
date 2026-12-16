@@ -3293,3 +3293,71 @@ body[data-voice="research"] .page-hero a,
   font-size: 0.85rem;
   line-height: 1.45;
 }
+
+/* Clinics and centers */
+
+.center-page h2,
+.center-page h3 {
+  scroll-margin-top: 3.5rem;
+}
+
+.center-page h3 {
+  font-size: 1.5rem;
+}
+
+.center-page p.center-jump {
+  max-width: 48rem;
+  margin-top: 0.35rem;
+}
+
+.center-jump a {
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.center-page .center-list {
+  list-style: none;
+  margin: 0.15rem 0 0.35rem;
+  padding: 0;
+}
+
+.center-page .center-list li {
+  margin: 0;
+  padding: 0.85rem 0 0.95rem;
+  border-bottom: 1px solid var(--rule);
+  max-width: 44rem;
+}
+
+.center-page .center-list li + li {
+  margin-top: 0;
+}
+
+.center-page .center-list p {
+  margin: 0.32rem 0 0;
+}
+
+.center-page a.center-name {
+  display: block;
+  font-family: var(--display);
+  font-weight: 620;
+  font-size: 1.22rem;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--navy);
+  text-decoration-line: underline;
+  text-decoration-color: var(--amber-bar);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  overflow-wrap: anywhere;
+}
+
+.center-page a.center-name:hover {
+  color: var(--accent);
+}
+
+.center-place {
+  display: block;
+  margin-top: 0.22rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
