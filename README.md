@@ -11,7 +11,7 @@ The home page welcomes families and points them to a place to start. The researc
 Pages:
 
 - [About SCA3](about.html) — a plain-language introduction, checked against GeneReviews and the papers cited on that page.
-- [Open trials](trials.html) — interventional SCA3 studies a registry still lists as recruiting or not yet recruiting. `fetch.py` refreshes `data/trials.json` on the daily run and leaves Servier’s S233107 off while the public CTIS page lists that trial as end of trial on 11 September 2026.
+- [Open trials](trials.html) — interventional SCA3 studies a registry still lists as recruiting or not yet recruiting. `fetch.py` refreshes `data/trials.json` on the weekly run and leaves Servier’s S233107 off while the public CTIS page lists that trial as end of trial on 11 September 2026.
 - [Pipeline](pipeline.html) — therapy programs by stage, from the 5 October 2026 review.
 - [Where things stand](stand.html) — care, the treatment pipeline, reproductive options, and guidance for at-risk minors, reviewed 22 October 2026.
 - [For families at risk](families.html) — inheritance, testing, pregnancy, talking with children, NAF’s virtual counseling offer, and the ESMI and READISCA studies.
@@ -19,7 +19,7 @@ Pages:
 - [Resources](resources.html) — NAF, CRC-SCA, GeneReviews, NORD, clinics, and registries.
 - [Clinics and centers](centers.html) — ataxia clinics, research centers, and study consortia, checked in December 2026.
 
-Plain-language summaries live in `data/summaries.json`, cached by DOI or id. The daily job asks a chat model once for each new paper that has an abstract and is not already cached.
+Plain-language summaries live in `data/summaries.json`, cached by DOI or id. The weekly job asks a chat model once for each new paper that has an abstract and is not already cached.
 
 To turn summaries on, add one Actions secret. Create a free key in [Google AI Studio](https://aistudio.google.com/apikey), then open **Settings → Secrets and variables → Actions** and save it as `GEMINI_API_KEY`. The next run calls Gemini’s OpenAI-compatible endpoint (`https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`) with the model `gemini-3.8-flash` and `Authorization: Bearer`. Requests are spaced about 15 seconds apart so a batch of new papers stays under the free-tier limit of about 5 requests a minute. If Gemini answers HTTP 429, the job waits for `Retry-After` when that is at least 15 seconds, and otherwise waits 15 seconds and then 30.
 
@@ -33,11 +33,11 @@ A different OpenAI-compatible endpoint still overrides Gemini when these secrets
 
 GitHub Models (`models.github.ai`) was retired on 30 July 2026. That host still answers every path with HTTP 200 and a plain-text body of `OK`. The workflow `GITHUB_TOKEN` is sent only there, and only when `SCA3_SUMMARY_URL` points at it. A timeout, HTTP 429, HTTP 5xx, or other unexpected non-JSON body is tried up to three times. The plain-text `OK` stops further summary calls for that run. If a call fails, or the paper has no abstract, that item stays as a title with no summary. The prompt asks for one or two short sentences, about 35 words, in everyday language, with at most one number and no hope the abstract does not state.
 
-## Daily refresh
+## Weekly refresh
 
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) refreshes the ledger and deploys the site. It runs:
 
-- every day at 14:23 UTC
+- once a week, on Wednesday at 8:00 PM America/Phoenix (Thursday at 03:00 UTC)
 - on every push to `main`
 - when someone starts it by hand (`workflow_dispatch` on the Actions tab)
 
@@ -94,7 +94,7 @@ Set `SCA3_PREPRINT_FROM=2026-01-01` to ask the bioRxiv and medRxiv APIs for the 
 | `data/articles.json` | Article ledger, including evidence labels and access links |
 | `data/trials.json` | Open interventional trials, with the registry check on each study |
 | `data/pipeline.json` | Pipeline programs, including whether any is approved. The home banner reads this file |
-| `data/registry.json` | ClinicalTrials.gov v2 and EU CTIS statuses read by the daily job |
+| `data/registry.json` | ClinicalTrials.gov v2 and EU CTIS statuses read by the weekly job |
 | `data/changes.json` | What changed this month, diffed against the previous refresh |
 | `data/stocks.json` | Delayed last closes for the public companies on Who’s working |
 | `data/summaries.json` | Cached plain-language summaries, one per DOI or id |

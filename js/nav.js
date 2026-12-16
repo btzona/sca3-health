@@ -19,7 +19,7 @@
         year: "numeric",
       }).format(now);
     } catch (err) {
-      dateEl.textContent = "Updated daily";
+      dateEl.textContent = "Updated weekly";
     }
   }
 
