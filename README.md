@@ -17,6 +17,7 @@ Pages:
 - [For families at risk](families.html) — inheritance, testing, pregnancy, talking with children, NAF’s virtual counseling offer, and the ESMI and READISCA studies.
 - [Glossary](glossary.html) — short definitions. The first use of a term on other pages links here.
 - [Resources](resources.html) — NAF, CRC-SCA, GeneReviews, NORD, clinics, and registries.
+- [Clinics and centers](centers.html) — ataxia clinics, research centers, and study consortia, checked in December 2026.
 
 Plain-language summaries live in `data/summaries.json`, cached by DOI or id. The daily job asks a chat model once for each new paper that has an abstract and is not already cached.
 
@@ -77,6 +78,7 @@ Set `SCA3_PREPRINT_FROM=2026-01-01` to ask the bioRxiv and medRxiv APIs for the 
 | `families.html` | For families at risk |
 | `glossary.html` | Term definitions |
 | `resources.html` | Organizations, clinics, registries |
+| `centers.html` | Ataxia clinics, research centers, and study consortia |
 | `css/style.css` | Layout, including small screens |
 | `fonts/` | Self-hosted Newsreader and Libre Franklin (SIL Open Font License) |
 | `img/mark.svg` | Header and favicon. A small CAG-helix mark drawn for this site |
