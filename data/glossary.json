@@ -82,12 +82,13 @@
       "id": "sca3",
       "title": "SCA3",
       "pattern": "\\bSCA3\\b",
+      "autolink": false,
       "tip": "Spinocerebellar ataxia type 3, also called Machado-Joseph disease, caused by an expanded CAG repeat in ATXN3."
     },
     {
       "id": "aso",
       "title": "ASO",
-      "pattern": "\\bASOs?\\b",
+      "pattern": "\\bASOs?\\b|\\bantisense oligonucleotides?\\b|\\bantisense drugs?\\b",
       "tip": "Antisense oligonucleotide: a short synthetic strand designed to bind a specific RNA."
     },
     {
@@ -95,6 +96,240 @@
       "title": "SARA",
       "pattern": "\\bSARA\\b",
       "tip": "Scale for the Assessment and Rating of Ataxia. A clinician’s score of ataxia signs. Higher means more ataxia."
+    },
+    {
+      "id": "allele",
+      "title": "Allele",
+      "pattern": "\\balleles?\\b",
+      "tip": "One copy of a gene. A person inherits one ATXN3 allele from each parent. Lab reports list the CAG count on each allele."
+    },
+    {
+      "id": "atxn3",
+      "title": "ATXN3",
+      "pattern": "\\bATXN3\\b",
+      "tip": "The gene that holds the instructions for ataxin-3. SCA3 starts when the CAG repeat in ATXN3 is expanded."
+    },
+    {
+      "id": "expansion",
+      "title": "Expansion",
+      "pattern": "\\bexpansions?\\b",
+      "tip": "A CAG repeat longer than the usual range. In SCA3 the expansion is the disease-causing change in ATXN3."
+    },
+    {
+      "id": "carrier",
+      "title": "Carrier",
+      "pattern": "\\bcarriers?\\b",
+      "tip": "A person who has the expanded gene. Some carriers already have ataxia. Others have no symptoms yet."
+    },
+    {
+      "id": "mutation",
+      "title": "Mutation",
+      "pattern": "\\bmutations?\\b",
+      "tip": "A change in a gene. In SCA3 the mutation is an expanded CAG repeat in ATXN3."
+    },
+    {
+      "id": "rnai",
+      "title": "RNAi",
+      "pattern": "\\bRNAi\\b|\\bRNA interference\\b",
+      "tip": "RNA interference. A cell process that can lower how much of a chosen RNA is used. SCA3 programs study it as a way to reduce ATXN3 message."
+    },
+    {
+      "id": "sirna",
+      "title": "siRNA",
+      "pattern": "\\bsiRNA\\b",
+      "tip": "Small interfering RNA. A short RNA designed to trigger RNA interference against a matching message, such as ATXN3."
+    },
+    {
+      "id": "aav",
+      "title": "AAV",
+      "pattern": "\\bAAV\\b",
+      "tip": "Adeno-associated virus. A small virus used in research as a carrier that delivers genetic material into cells."
+    },
+    {
+      "id": "gene-silencing",
+      "title": "Gene silencing",
+      "pattern": "\\bgene silencing\\b",
+      "tip": "Lowering how much of a gene’s product a cell makes. SCA3 lab work uses this idea to reduce faulty ataxin-3."
+    },
+    {
+      "id": "gene-therapy",
+      "title": "Gene therapy",
+      "pattern": "\\bgene therap(?:y|ies)\\b",
+      "tip": "A treatment that aims to change or quiet a gene, or to deliver genetic material into cells."
+    },
+    {
+      "id": "placebo",
+      "title": "Placebo",
+      "pattern": "\\bplacebos?(?:-controlled)?\\b",
+      "tip": "An inactive stand-in used in a trial so a drug can be compared with no active treatment."
+    },
+    {
+      "id": "open-label",
+      "title": "Open-label",
+      "pattern": "\\bopen[- ]label\\b",
+      "tip": "A study in which the people taking part and the clinicians know which treatment is given."
+    },
+    {
+      "id": "randomized",
+      "title": "Randomized",
+      "pattern": "\\brandomi[sz]ed\\b",
+      "tip": "A trial that assigns people to groups by chance, so the groups can be compared fairly."
+    },
+    {
+      "id": "pharmacokinetics",
+      "title": "Pharmacokinetics",
+      "pattern": "\\bpharmacokinetics\\b",
+      "tip": "How a drug moves through the body: the levels it reaches over time, and how the body clears it."
+    },
+    {
+      "id": "preclinical",
+      "title": "Preclinical",
+      "pattern": "\\bpreclinical\\b",
+      "tip": "Research in cells, animals, or other lab models, before a study in people."
+    },
+    {
+      "id": "orphan-designation",
+      "title": "Orphan designation",
+      "pattern": "\\borphan(?:[- ]drug| regenerative-medicine)? designations?\\b",
+      "tip": "A regulatory label for a drug aimed at a rare disease. The label can bring development incentives. Approval is a later decision."
+    },
+    {
+      "id": "first-in-human",
+      "title": "First-in-human",
+      "pattern": "\\bfirst-in-human\\b",
+      "tip": "The first study that gives an experimental drug to people, usually to learn safety and dose."
+    },
+    {
+      "id": "cerebellum",
+      "title": "Cerebellum",
+      "pattern": "\\bcerebellum\\b|\\bcerebellar\\b",
+      "tip": "The part of the brain at the back of the head that helps with balance and coordinated movement. Cerebellar means relating to the cerebellum."
+    },
+    {
+      "id": "cerebrospinal-fluid",
+      "title": "Cerebrospinal fluid",
+      "pattern": "\\bcerebrospinal fluid\\b|\\bspinal fluid\\b",
+      "tip": "The clear fluid around the brain and spinal cord. Papers also say spinal fluid. Some SCA3 drugs are given into this fluid."
+    },
+    {
+      "id": "dysarthria",
+      "title": "Dysarthria",
+      "pattern": "\\bdysarthria\\b",
+      "tip": "Slurred or unclear speech from weak or poorly timed speech muscles."
+    },
+    {
+      "id": "dysphagia",
+      "title": "Dysphagia",
+      "pattern": "\\bdysphagia\\b",
+      "tip": "Difficulty swallowing. Food or liquid can enter the airway."
+    },
+    {
+      "id": "dystonia",
+      "title": "Dystonia",
+      "pattern": "\\bdystonia\\b",
+      "tip": "Sustained muscle contractions that twist a body part or hold it in an unusual posture."
+    },
+    {
+      "id": "spasticity",
+      "title": "Spasticity",
+      "pattern": "\\bspasticity\\b",
+      "tip": "Stiff muscles and brisk reflexes from a change in the nerve pathways that control movement."
+    },
+    {
+      "id": "nystagmus",
+      "title": "Nystagmus",
+      "pattern": "\\bnystagmus\\b",
+      "tip": "Involuntary, rhythmic eye movements."
+    },
+    {
+      "id": "neuropathy",
+      "title": "Neuropathy",
+      "pattern": "\\bneuropath(?:y|ies)\\b",
+      "tip": "Damage to nerves outside the brain and spinal cord, which can cause numbness, pain, or weakness."
+    },
+    {
+      "id": "parkinsonism",
+      "title": "Parkinsonism",
+      "pattern": "\\bparkinsonism\\b",
+      "tip": "Signs that resemble Parkinson disease, including slowed movement and stiffness."
+    },
+    {
+      "id": "saccade",
+      "title": "Saccade",
+      "pattern": "\\bsaccades?\\b",
+      "tip": "A quick jump of the eyes from one target to another. In SCA3 these jumps are often slow."
+    },
+    {
+      "id": "aspiration",
+      "title": "Aspiration",
+      "pattern": "\\baspiration\\b",
+      "tip": "Food, liquid, or saliva entering the airway. Swallowing trouble raises this risk."
+    },
+    {
+      "id": "cohort",
+      "title": "Cohort",
+      "pattern": "\\bcohorts?\\b",
+      "tip": "A group of people followed in a study."
+    },
+    {
+      "id": "longitudinal",
+      "title": "Longitudinal",
+      "pattern": "\\blongitudinal\\b",
+      "tip": "Following the same people over time, with repeated measures."
+    },
+    {
+      "id": "ataxia",
+      "title": "Ataxia",
+      "pattern": "\\bataxias?\\b",
+      "tip": "Poor coordination of movement, often seen as unsteady walking, clumsy hands, or unclear speech."
+    },
+    {
+      "id": "ivf",
+      "title": "IVF",
+      "pattern": "\\bIVF\\b",
+      "tip": "In vitro fertilization. Eggs are fertilized in a laboratory. Embryos can then be tested for a familial expansion."
+    },
+    {
+      "id": "ind",
+      "title": "IND",
+      "pattern": "\\bIND(?:-enabling)?\\b",
+      "tip": "Investigational New Drug application. A U.S. filing that asks the FDA for permission to study a drug in people."
+    },
+    {
+      "id": "nda",
+      "title": "NDA",
+      "pattern": "\\bNDA\\b",
+      "tip": "New Drug Application. A filing that asks the FDA to approve a drug for sale."
+    },
+    {
+      "id": "mri",
+      "title": "MRI",
+      "pattern": "\\bMRI\\b",
+      "tip": "Magnetic resonance imaging. A scan that uses magnetic fields to make pictures of the brain and other tissues."
+    },
+    {
+      "id": "huntington-disease",
+      "title": "Huntington disease",
+      "pattern": "\\bHuntington(?:['’]s)?(?:[- ]disease)?\\b",
+      "tip": "An inherited brain disease caused by a CAG repeat in another gene. SCA3 clinics often use a similar counseling path for predictive testing."
+    },
+    {
+      "id": "amniocentesis",
+      "title": "Amniocentesis",
+      "pattern": "\\bamniocentesis\\b",
+      "tip": "A prenatal test that takes a sample of fluid from around the fetus."
+    },
+    {
+      "id": "cvs",
+      "title": "Chorionic villus sampling",
+      "pattern": "\\bchorionic villus sampling\\b",
+      "tip": "A prenatal test that takes a small sample of placental tissue."
+    },
+    {
+      "id": "cachexia",
+      "title": "Cachexia",
+      "pattern": "\\bcachexia\\b",
+      "tip": "Severe wasting of muscle and body weight."
     }
   ]
 }

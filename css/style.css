@@ -1924,31 +1924,83 @@ main a {
   color: inherit;
   text-decoration: underline dotted var(--teal);
   text-underline-offset: 0.18em;
-  position: relative;
+  cursor: pointer;
 }
 
-.term .tip {
-  display: none;
-  position: absolute;
-  left: 0;
-  top: calc(100% + 0.35rem);
-  z-index: 15;
-  width: min(18rem, 70vw);
-  background: var(--navy);
-  color: #fff;
-  font-size: 0.85rem;
+.term:focus-visible {
+  outline: 2px solid var(--mid);
+  outline-offset: 2px;
+}
+
+.glossary-pop {
+  position: fixed;
+  z-index: 40;
+  box-sizing: border-box;
+  width: min(22rem, calc(100vw - 1.5rem));
+  max-width: calc(100vw - 1.5rem);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  border-top: 3px solid var(--navy);
+  padding: 0.7rem 0.8rem 0.75rem;
+  font-family: var(--sans);
+  font-size: 0.92rem;
   font-weight: 450;
-  line-height: 1.4;
-  text-decoration: none;
-  padding: 0.55rem 0.65rem;
-  border-radius: 0;
-  border: 1px solid var(--navy);
+  line-height: 1.45;
 }
 
-.term:hover .tip,
-.term:focus .tip,
-.term:focus-visible .tip {
-  display: block;
+.glossary-pop[hidden] {
+  display: none;
+}
+
+.glossary-pop-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.35rem;
+}
+
+.glossary-pop-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+
+.glossary-pop-close {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0.1rem 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.glossary-pop-close:hover,
+.glossary-pop-close:focus-visible {
+  color: var(--navy);
+}
+
+.glossary-pop-def {
+  margin: 0 0 0.55rem;
+  color: var(--ink);
+}
+
+.glossary-pop-more {
+  font-size: 0.82rem;
+  color: var(--mid);
+  text-decoration: underline;
+  text-decoration-color: var(--amber-bar);
+  text-underline-offset: 0.16em;
 }
 
 .visually-hidden {
