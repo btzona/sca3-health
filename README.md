@@ -68,7 +68,7 @@ Set `SCA3_PREPRINT_FROM=2026-01-01` to ask the bioRxiv and medRxiv APIs for the 
 
 | Path | Role |
 |------|------|
-| `index.html` | Welcome, the no-approval banner, three starting points, and the latest items |
+| `index.html` | Why the site exists, three starting points, where research stands, and the latest items |
 | `research.html` | Where things stand, filters, and the full research list |
 | `about.html` | What SCA3 is |
 | `trials.html` | Open interventional trials |
@@ -106,4 +106,4 @@ Europe PMC and Crossref supply the journal record. bioRxiv and medRxiv are queri
 
 ## Design
 
-Sans-serif only. The font pairing is one setting, `data-font` on the `<html>` tag: `bricolage` (default, Bricolage Grotesque with Hanken Grotesk), `archivo` (Archivo, wide for headings), or `unbounded` (Unbounded with Public Sans). The homepage heading and deck sit together in `index.html` under the comment “Homepage heading.” A deep blue hero holds that heading. The no-approved-treatment statement sits on a soft blue block with a deep blue rule. Counts under it are read from `data/trials.json` and `data/pipeline.json`. Color is `data-palette` on the `<html>` tag: `blue-gray` (default) or `blue-gray-orange`, which adds one muted warm accent for the nav underline, the hero kicker, and the first count. Research pages set `data-voice="research"` on `<body>` and use a grayer blue. The same footer, including the small-print disclaimer, is on every page. Free full text and free abstract stay small text labels. The favicon is the original CAG-helix mark. The Cajal drawing remains the social-card image.
+Sans-serif only. The font pairing is one setting, `data-font` on the `<html>` tag: `bricolage` (default, Bricolage Grotesque with Hanken Grotesk), `archivo` (Archivo, wide for headings), or `unbounded` (Unbounded with Public Sans). The home page opens with why the site exists, then Start here. The research heading and deck sit together in `index.html` under the comment “Homepage heading.” A deep blue band holds that heading. The no-approved-treatment statement sits on a soft blue block with a deep blue rule. Counts under it are read from `data/trials.json` and `data/pipeline.json`. Color is `data-palette` on the `<html>` tag: `blue-gray` (default) or `blue-gray-orange`, which adds one muted warm accent for the nav underline, the hero kicker, and the first count. Research pages set `data-voice="research"` on `<body>` and use a grayer blue. The same footer, including the small-print disclaimer, is on every page. Free full text and free abstract stay small text labels. The favicon is the original CAG-helix mark. The Cajal drawing remains the social-card image.

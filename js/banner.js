@@ -78,7 +78,7 @@
           (item) => `<p class="hope-approval"><a href="${escapeHtml(item.source)}" rel="noopener noreferrer">${escapeHtml(item.name)}</a> was approved in ${escapeHtml(item.country)} on ${escapeHtml(formatDay(item.date) || item.date)}.</p>`
         )
         .join("");
-      banner.innerHTML = `<h2 id="hope-title">${approvals.length === 1 ? "An approval is now on the record." : "Approvals are now on the record."}</h2>
+      banner.innerHTML = `<h3 id="hope-title">${approvals.length === 1 ? "An approval is now on the record." : "Approvals are now on the record."}</h3>
         ${blocks}
         <p>Read the source. An approval covers the country that issued it.</p>
         <p class="hope-link"><a href="pipeline.html">What's being tested now</a></p>`;
