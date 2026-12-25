@@ -15,7 +15,7 @@ Pages:
 - [Pipeline](pipeline.html) — therapy programs by stage, from the 5 October 2026 review.
 - [Where things stand](stand.html) — care, the treatment pipeline, reproductive options, and guidance for at-risk minors, reviewed 22 October 2026.
 - [For families at risk](families.html) — inheritance, testing, pregnancy, talking with children, NAF’s virtual counseling offer, and the ESMI and READISCA studies.
-- [Glossary](glossary.html) — short definitions. The first use of a term on other pages links here.
+- [Glossary](glossary.html) — short definitions. The first use of a term on other pages opens a short definition in place, with a link to the full entry.
 - [Resources](resources.html) — NAF, CRC-SCA, GeneReviews, NORD, clinics, and registries.
 - [Clinics and centers](centers.html) — ataxia clinics, research centers, and study consortia, checked in December 2026.
 
@@ -98,7 +98,7 @@ Set `SCA3_PREPRINT_FROM=2026-01-01` to ask the bioRxiv and medRxiv APIs for the 
 | `data/changes.json` | What changed this month, diffed against the previous refresh |
 | `data/stocks.json` | Delayed last closes for the public companies on Who’s working |
 | `data/summaries.json` | Cached plain-language summaries, one per DOI or id |
-| `data/glossary.json` | Terms used for the dotted links |
+| `data/glossary.json` | Terms used for the dotted in-page definitions |
 
 ## Sources
 
